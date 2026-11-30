@@ -1,7 +1,8 @@
 BEGIN:VCARD
 VERSION:3.0
 N:최;원석;;;실장
-FN:최원석 실장 (클락사이드)
+FN:최원석 실장 Tom (클락사이드)
+NICKNAME:Tom
 ORG:CLARKSIDE 클락사이드
 TITLE:실장
 TEL;TYPE=CELL,VOICE:+639609268641
