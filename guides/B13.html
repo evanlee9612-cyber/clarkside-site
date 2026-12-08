@@ -643,6 +643,68 @@ footer .footer-cta.kakao-button{width:auto;min-height:54px;padding:0 26px;font-s
 .gf-notes{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:#56635a;line-height:1.7}
 @media(max-width:600px){.gf-table th,.gf-table td{padding:10px 6px}.gf-table td b{font-size:15px}.gf-table tbody th{font-size:14px}.gf-table td.gf-extra{font-size:13px}}
 
+/* 자동 견적 (2026-12-08) — 숲색 칸 안: 왼쪽 조건, 오른쪽 결과 카드. 휴대폰은 위아래로. */
+#quick-quote{margin-bottom:24px}
+.qq{background:var(--forest);color:#fff;border-radius:32px;padding:56px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:auto 1fr;gap:26px 44px;align-items:start}
+.qq-head{grid-column:1}
+.qq-head .cs-kicker{color:var(--butter)}
+.qq-head h2{color:#fff;margin:0;font-size:clamp(30px,3.4vw,44px)}.qq-head h2 em{font-style:normal;color:var(--butter)}
+.qq-head .cs-demo-p{color:#cfe0d6;margin:14px 0 0;line-height:1.65}
+.qq-form{grid-column:1;display:grid;grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr));background:#fff;border-radius:18px;overflow:hidden;color:var(--ink)}
+.qq-f{display:grid;gap:3px;padding:13px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0;cursor:pointer;position:relative}
+.qq-f:nth-child(4),.qq-f:nth-child(6),.qq-f:nth-child(8){border-right:0}
+.qq-f:nth-child(n+7){border-bottom:0}
+.qq-f:nth-child(5){grid-column:span 3}
+.qq-f:nth-child(7),.qq-f:nth-child(8){grid-column:span 2}
+.qq-f span{font-size:12px;font-weight:700;color:var(--muted)}
+.qq-f select,.qq-f input{border:0;background:none;font:700 16px var(--sans);color:var(--ink);padding:0 18px 0 0;appearance:none;-webkit-appearance:none;outline:none;width:100%;min-width:0;min-height:26px;text-overflow:ellipsis}
+.qq-f select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ff6b42' stroke-width='2' fill='none'/%3E%3C/svg%3E") right center/12px 8px no-repeat}
+.qq-f:focus-within{background:#fff8f3}
+.qq-f select:disabled{color:#a9b1ad}
+.qq-card{grid-column:2;grid-row:1/span 2;background:var(--cream);color:var(--ink);border-radius:24px;padding:26px 26px 22px;box-shadow:0 24px 50px #0005}
+.qq-sum-line{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--muted)}
+.qq-price{display:grid;gap:2px}
+.qq-price small{font-size:14px;font-weight:700;color:var(--coral)}
+.qq-price strong{font:800 46px/1.05 var(--sans);color:var(--forest);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.qq-price strong.qq-ask{font-size:32px}
+.qq-split{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}
+.qq-split small{display:block;color:var(--muted);font-size:12px}
+.qq-notes{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.qq-notes li{font-size:13px;line-height:1.5;background:#fff3d6;border-radius:10px;padding:8px 11px;color:#5a4410}
+.qq-more{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qq-more summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--forest);list-style:none}
+.qq-more summary::-webkit-details-marker{display:none}
+.qq-more summary::after{content:' ▾';color:var(--coral)}.qq-more[open] summary::after{content:' ▴'}
+.qq-lines{list-style:none;margin:8px 0 0;padding:0}
+.qq-lines li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.4}
+.qq-lines li span{min-width:0}
+.qq-lines b{color:var(--forest);margin-right:4px}
+.qq-lines small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.qq-lines em{font-style:normal;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qq-lines .qq-onsite{background:#f3efe4;margin:0 -8px;padding:9px 8px;border-radius:8px}
+.qq-lines .qq-sum{border-bottom:0;font-size:15px}
+.qq-lines .qq-sum em{color:var(--coral)}
+.qq-exc{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.qq-cta{display:flex;justify-content:center;align-items:center;gap:8px;height:58px;margin-top:16px;border-radius:14px;background:#fee500;color:#191919;font:800 17px var(--sans);text-decoration:none;transition:filter .15s}
+.qq-cta::before{content:'';width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23191919' d='M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.4.1 5.5 0 10-3.5 10-7.8S17.5 3 12 3Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.qq-cta:hover{filter:brightness(.96)}
+.qq-cta-note{margin:8px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+.qq-fine{margin:12px 0 0;font-size:12px;line-height:1.55;color:var(--muted)}
+.qq-link{border:0;background:none;padding:0;font:inherit;color:var(--forest);font-weight:700;text-decoration:underline;cursor:pointer}
+@media (max-width:900px){
+  .qq{grid-template-columns:1fr;padding:32px 16px 18px;border-radius:24px;gap:20px}
+  .qq-head,.qq-form,.qq-card{grid-column:1;grid-row:auto}
+  .qq-head{padding:0 6px}
+  .qq-form{grid-template-columns:1fr 1fr}
+  .qq-f{padding:11px 14px}
+  .qq-f:nth-child(n){grid-column:auto;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .qq-f:nth-child(2),.qq-f:nth-child(4),.qq-f:nth-child(5),.qq-f:nth-child(7),.qq-f:nth-child(8){border-right:0}
+  .qq-f:nth-child(5),.qq-f:nth-child(8){grid-column:span 2}
+  .qq-f:nth-child(8){border-bottom:0}
+  .qq-card{padding:22px 18px 18px;border-radius:20px}
+  .qq-price strong{font-size:40px}
+}
+
 /* 2026-11-05 리디자인 v2 — Evan "그냥 적용해"(시안 v2: media/site_redesign_2026-11-05/v2/index.html)
    디자인 사이트(design.clarksideph.com) 방식 + 북미 레퍼런스(PerryGolf·Wander·Butterfield & Robinson·AvantStay):
    아주 굵은 한글 제목 + 형광펜 1단어, 큰 둥근 실사진 + 동그란 배지, 진한 숲색 띠·블록, 포인트 코랄 1색, 크림 바탕.
