@@ -348,6 +348,28 @@ footer .footer-cta.kakao-button{width:auto;min-height:54px;padding:0 26px;font-s
 @media(max-width:1100px){.footer-top{grid-template-columns:1fr 1fr}.footer-top .footer-nav{grid-column:1/-1}}
 @media(max-width:900px){.site-header .header-kakao{display:none!important}}
 @media(max-width:600px){.footer-top{grid-template-columns:1fr}}
+/* 12/11 1분 견적 칸: 골프 횟수·골프장/풀빌라 '추천해 주세요'·공항 픽업 — 어르신 손님 기준 큰 글씨·큰 버튼 */
+.c-more{margin-top:14px;padding:16px 18px;border-radius:16px;background:#f5f8f0;border:1px solid #e1e8da;display:grid;gap:14px}
+.c-more[hidden],.c-pick-name[hidden]{display:none}
+.c-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.c-row-label{font-size:17px;font-weight:700;color:var(--forest);display:flex;flex-direction:column;gap:2px}
+.c-row-label small{font-size:14px;font-weight:500;color:var(--muted)}
+.c-stepper-row{flex:0 1 220px;min-width:180px}
+.c-seg{flex:1 1 280px;max-width:380px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.c-opt{position:relative;cursor:pointer;min-width:0}
+.c-opt input{position:absolute;opacity:0;pointer-events:none}
+.c-opt span{display:flex;align-items:center;justify-content:center;min-height:54px;padding:6px 8px;border:1.5px solid #d5ddd2;border-radius:12px;background:#fff;font-size:17px;font-weight:600;color:#2c3d35;text-align:center;line-height:1.3;transition:all .15s ease}
+.c-opt:hover span{border-color:#9db394}
+.c-opt input:checked+span{background:var(--forest);border-color:var(--forest);color:#fff}
+.c-opt input:focus-visible+span{outline:3px solid #9db394;outline-offset:2px}
+.c-pick-name input{background:#fff}
+.c-pickup{margin-top:16px;padding-top:16px;border-top:1px dashed #dfe6da}
+@media(max-width:600px){
+ .c-more{padding:14px}
+ .c-row{flex-direction:column;align-items:stretch;gap:8px}
+ .c-row-label{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:8px}
+ .c-stepper-row,.c-seg{flex:none;max-width:none;width:100%}
+}
 
 /* 풀빌라 사진 팝업 */
 .villa-card-visual.has-photo{cursor:zoom-in}
@@ -965,7 +987,16 @@ footer .brand small{letter-spacing:0!important;text-transform:none!important;fon
   <fieldset class="c-step"><legend><span class="c-num">1</span>무엇이 필요하세요? <small>여러 개 선택 가능</small></legend>
    <div class="c-chips" id="consult-services"><label class="c-chip"><input type="checkbox" data-consult-service value="villa"><span>풀빌라</span></label><label class="c-chip"><input type="checkbox" data-consult-service value="golf"><span>골프</span></label><label class="c-chip"><input type="checkbox" data-consult-service value="transfer"><span>차량·픽업</span></label><label class="c-chip"><input type="checkbox" data-consult-service value="airport"><span>공항 VIP</span></label><label class="c-chip"><input type="checkbox" data-consult-service value="activity"><span>액티비티</span></label></div>
    <p class="c-error" id="consult-services-error" role="alert" hidden>필요한 것을 하나 이상 눌러주세요.</p>
-   <div class="c-villa" id="consult-villa" hidden><span>관심 숙소 <strong id="consult-villa-name"></strong></span><button type="button" id="consult-villa-clear" aria-label="관심 숙소 지우기">지우기</button></div>
+   <!-- 12/11 1분 견적: 고른 것에 따라 가격이 바뀌는 것만 더 묻는다 (골프 횟수·골프장/풀빌라 추천·공항 픽업) -->
+   <div class="c-more" id="consult-golf-box" hidden>
+    <div class="c-row"><span class="c-row-label">골프 몇 번 치세요?</span><div class="c-stepper c-stepper-row"><button type="button" data-step="golf" data-delta="-1" aria-label="골프 한 번 줄이기">−</button><output id="consult-golf">3회</output><button type="button" data-step="golf" data-delta="1" aria-label="골프 한 번 늘리기">+</button></div></div>
+    <div class="c-row"><span class="c-row-label">골프장</span><div class="c-seg" role="radiogroup" aria-label="골프장"><label class="c-opt"><input type="radio" name="consult-golf-pick" value="recommend"><span>추천해 주세요</span></label><label class="c-opt"><input type="radio" name="consult-golf-pick" value="pick"><span>정한 곳 있어요</span></label></div></div>
+    <label class="c-field c-pick-name" id="consult-golf-course-wrap" hidden><span>원하시는 골프장</span><input type="text" id="consult-golf-course" maxlength="40" placeholder="예: 미모사, 한리저브"></label>
+   </div>
+   <div class="c-more" id="consult-villa-box" hidden>
+    <div class="c-row"><span class="c-row-label">풀빌라</span><div class="c-seg" role="radiogroup" aria-label="풀빌라"><label class="c-opt"><input type="radio" name="consult-villa-pick" value="recommend"><span>추천해 주세요</span></label><label class="c-opt"><input type="radio" name="consult-villa-pick" value="pick"><span>정한 곳 있어요</span></label></div></div>
+    <label class="c-field c-pick-name" id="consult-villa-wrap" hidden><span>원하시는 숙소</span><input type="text" id="consult-villa-name" maxlength="60" placeholder="예: 코코밸리"></label>
+   </div>
   </fieldset>
   <fieldset class="c-step" id="consult-trip" hidden><legend><span class="c-num">2</span>언제, 몇 분이세요?</legend>
    <div class="c-trip">
@@ -973,6 +1004,7 @@ footer .brand small{letter-spacing:0!important;text-transform:none!important;fon
     <div class="c-field"><span>숙박</span><div class="c-stepper"><button type="button" data-step="nights" data-delta="-1" aria-label="숙박 하루 줄이기">−</button><output id="consult-nights">3박</output><button type="button" data-step="nights" data-delta="1" aria-label="숙박 하루 늘리기">+</button></div></div>
     <div class="c-field"><span>인원</span><div class="c-stepper"><button type="button" data-step="people" data-delta="-1" aria-label="인원 한 명 줄이기">−</button><output id="consult-people">4명</output><button type="button" data-step="people" data-delta="1" aria-label="인원 한 명 늘리기">+</button></div></div>
    </div>
+   <div class="c-row c-pickup"><span class="c-row-label">공항 픽업·샌딩<small>클락공항 편도 ₱1,000</small></span><div class="c-seg" role="radiogroup" aria-label="공항 픽업·샌딩"><label class="c-opt"><input type="radio" name="consult-pickup" value="yes"><span>필요해요</span></label><label class="c-opt"><input type="radio" name="consult-pickup" value="no"><span>필요 없어요</span></label></div></div>
   </fieldset>
   <fieldset class="c-step"><legend><span class="c-num" id="consult-last-num">2</span>성함을 알려주세요</legend>
    <div class="c-person">
@@ -2130,16 +2162,28 @@ const clampInt = (value, min, max, fallback) => {
   return Number.isInteger(number) ? Math.min(max, Math.max(min, number)) : fallback;
 };
 
+// 12/11 1분 견적: 가격이 바뀌는 것만 더 묻는다 — 골프 횟수, 골프장·풀빌라 '추천해 주세요', 공항 픽업 필요 여부.
+const CONSULT_GOLF_ROUNDS = Object.freeze({ min: 1, max: 10, start: 3 });
+const CONSULT_PICKS = new Set(['recommend', 'pick']);
+const consultPick = value => (CONSULT_PICKS.has(value) ? value : '');
+const consultPickup = value => (value === 'yes' || value === 'no' ? value : '');
+
 function normalizeConsult(raw = {}) {
   const source = raw && typeof raw === 'object' ? raw : {};
   const services = [...new Set(Array.isArray(source.services) ? source.services : [])].filter(id => SERVICE_IDS.has(id));
   const date = typeof source.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(source.date) ? source.date : '';
+  const villaPick = consultPick(source.villaPick), golfPick = consultPick(source.golfPick);
   return {
     services,
     date,
     nights: clampInt(source.nights, 1, 30, 3),
     people: clampInt(source.people, 1, 60, 4),
-    villa: consultLine(source.villa, 60),
+    villa: villaPick === 'recommend' ? '' : consultLine(source.villa, 60),
+    villaPick,
+    golfRounds: clampInt(source.golfRounds, CONSULT_GOLF_ROUNDS.min, CONSULT_GOLF_ROUNDS.max, CONSULT_GOLF_ROUNDS.start),
+    golfPick,
+    golfCourse: golfPick === 'recommend' ? '' : consultLine(source.golfCourse, 40),
+    pickup: consultPickup(source.pickup),
     name: consultLine(source.name, 40),
     contact: consultLine(source.contact, 60),
     notes: consultNotes(source.notes),
@@ -2164,6 +2208,21 @@ const koreanDate = date => {
   return `${month}월 ${day}일`;
 };
 
+/** 골프·풀빌라·공항 픽업 줄 (손님이 카톡에 붙여넣는 글과 공유 글에서 같이 쓴다). 고른 서비스에 해당하는 것만. */
+function consultDetailLines(consult) {
+  const lines = [];
+  if (consult.services.includes('golf')) {
+    const course = consult.golfPick === 'recommend' ? ' · 골프장 추천해 주세요' : consult.golfCourse ? ` · ${consult.golfCourse} 희망` : '';
+    lines.push(`골프: ${consult.golfRounds}회${course}`);
+  }
+  if (consult.services.includes('villa')) {
+    if (consult.villaPick === 'recommend') lines.push('풀빌라: 추천해 주세요');
+    else if (consult.villa) lines.push(`관심 숙소: ${consult.villa}`);
+  }
+  if (consult.pickup && consultIsTravel(consult)) lines.push(`공항 픽업: ${consult.pickup === 'yes' ? '필요해요' : '필요 없어요'}`);
+  return lines;
+}
+
 /** 문의번호: 날짜(마닐라 기준 MMDD) + 4자리. 카톡 대화와 시트 행을 맞춰보는 용도. */
 function makeConsultId(now = new Date(), random = Math.random) {
   const manila = new Date(now.getTime() + 8 * 60 * 60 * 1000);
@@ -2180,7 +2239,7 @@ function buildConsultText(raw, { id = '', brandName = '클락사이드' } = {}) 
     `성함: ${consult.name || '-'}${consult.contact ? ` (${consult.contact})` : ''}`,
     `필요한 것: ${serviceLabels(consult) || '-'}`,
     ...(travel ? [`일정: ${koreanDate(consult.date)} 도착 · ${consult.nights}박 · ${consult.people}명`] : []),
-    ...(consult.villa && consult.services.includes('villa') ? [`관심 숙소: ${consult.villa}`] : []),
+    ...consultDetailLines(consult),
     ...(consult.notes ? [`요청: ${consult.notes}`] : []),
   ].join('\n');
 }
@@ -2193,13 +2252,27 @@ function buildShareText(raw, { brandName = '클락사이드' } = {}) {
     `[${brandName}] 클락 여행 일정 공유`,
     ...(travel ? [`${koreanDate(consult.date)} 도착 · ${consult.nights}박 · ${consult.people}명`] : []),
     ...(consult.services.length ? [serviceLabels(consult) + (consult.villa && consult.services.includes('villa') ? ` (${consult.villa})` : '')] : ['풀빌라 · 골프 · 차량 한 번에 상담']),
+    ...(consult.services.includes('golf') ? [`골프 ${consult.golfRounds}회`] : []),
   ].join('\n');
 }
 
-/** 접수 서버(Google Apps Script)로 보내는 데이터. 화면에 보이는 것 외에 개인정보를 더 담지 않는다. */
+/**
+ * 접수 서버(Google Apps Script)로 보내는 데이터. 화면에 보이는 것 외에 개인정보를 더 담지 않는다.
+ * 12/11: 지금 돌고 있는 Apps Script(integrations/consult-intake/Code.gs)는 정해진 칸만 받는다 → 골프 횟수·추천·픽업은
+ * '요청 사항'(notes) 맨 앞 [조건] 줄에 넣어 시트·텔레 알림에 그대로 보이게 한다(서버 수정·재배포 없이). 따로 칸(golfRounds 등)도 같이 보내 둔다.
+ */
 function buildConsultPayload(raw, { id, page = '' } = {}) {
   const consult = normalizeConsult(raw);
   const travel = consultIsTravel(consult);
+  const golf = consult.services.includes('golf');
+  const villaWanted = consult.services.includes('villa');
+  const conditions = [
+    ...(golf ? [`골프 ${consult.golfRounds}회`] : []),
+    ...(golf && consult.golfPick === 'recommend' ? ['골프장 추천'] : golf && consult.golfCourse ? [`골프장 ${consult.golfCourse}`] : []),
+    ...(villaWanted && consult.villaPick === 'recommend' ? ['풀빌라 추천'] : []),
+    ...(travel && consult.pickup ? [consult.pickup === 'yes' ? '공항 픽업 필요' : '공항 픽업 필요 없음'] : []),
+  ];
+  const notes = Array.from([conditions.length ? `[조건] ${conditions.join(' · ')}` : '', consult.notes].filter(Boolean).join('\n')).slice(0, 800).join('');
   return {
     id,
     name: consult.name,
@@ -2208,8 +2281,11 @@ function buildConsultPayload(raw, { id, page = '' } = {}) {
     date: travel ? consult.date || '미정' : '',
     nights: travel ? consult.nights : '',
     people: travel ? consult.people : '',
-    villa: consult.services.includes('villa') ? consult.villa : '',
-    notes: consult.notes,
+    villa: villaWanted ? (consult.villaPick === 'recommend' ? '추천해 주세요' : consult.villa) : '',
+    notes,
+    golfRounds: golf ? consult.golfRounds : '',
+    golfCourse: golf ? (consult.golfPick === 'recommend' ? '추천' : consult.golfCourse) : '',
+    pickup: travel && consult.pickup ? (consult.pickup === 'yes' ? '필요' : '필요 없음') : '',
     source: consult.source,
     page: consultLine(page, 200),
   };
@@ -2223,7 +2299,7 @@ function buildConsultPayload(raw, { id, page = '' } = {}) {
   const $ = id => document.getElementById(id);
   const settings = normalizeSiteConfig(SITE_CONFIG_RAW);
   const villas = typeof SITE_CATALOG === 'object' && SITE_CATALOG && Array.isArray(SITE_CATALOG.villas) ? SITE_CATALOG.villas : [];
-  const state = { services: [], date: '', nights: 3, people: 4, villa: '', source: '' };
+  const state = { services: [], date: '', nights: 3, people: 4, villa: '', villaPick: '', golfRounds: CONSULT_GOLF_ROUNDS.start, golfPick: '', golfCourse: '', pickup: '', source: '' };
   let lastSent = { key: '', id: '', at: 0 };
   let toastTimer;
 
@@ -2236,9 +2312,17 @@ function buildConsultPayload(raw, { id, page = '' } = {}) {
     $('consult-last-num').textContent = travel ? '3' : '2';
     $('consult-nights').textContent = `${state.nights}박`;
     $('consult-people').textContent = `${state.people}명`;
-    const showVilla = Boolean(state.villa) && state.services.includes('villa');
-    $('consult-villa').hidden = !showVilla;
-    $('consult-villa-name').textContent = state.villa;
+    // 12/11 골프 횟수·골프장/풀빌라 추천·공항 픽업 (고른 서비스에 해당하는 칸만 보임)
+    $('consult-golf').textContent = `${state.golfRounds}회`;
+    $('consult-golf-box').hidden = !state.services.includes('golf');
+    $('consult-villa-box').hidden = !state.services.includes('villa');
+    form.querySelectorAll('input[name="consult-golf-pick"]').forEach(input => { input.checked = input.value === state.golfPick; });
+    form.querySelectorAll('input[name="consult-villa-pick"]').forEach(input => { input.checked = input.value === state.villaPick; });
+    form.querySelectorAll('input[name="consult-pickup"]').forEach(input => { input.checked = input.value === state.pickup; });
+    $('consult-golf-course-wrap').hidden = state.golfPick !== 'pick';
+    $('consult-villa-wrap').hidden = state.villaPick !== 'pick';
+    if ($('consult-golf-course').value !== state.golfCourse) $('consult-golf-course').value = state.golfCourse;
+    if ($('consult-villa-name').value !== state.villa) $('consult-villa-name').value = state.villa;
     if (state.services.length) $('consult-services-error').hidden = true;
   }
 
@@ -2303,7 +2387,7 @@ function buildConsultPayload(raw, { id, page = '' } = {}) {
     event.preventDefault(); event.stopPropagation();
     if (target.dataset.villaRequest) {
       const villa = villas.find(item => item.id === target.dataset.villaRequest);
-      if (villa) { state.villa = villa.name; addService('villa'); toast(`${villa.name} · 상담 내용에 담았어요`); }
+      if (villa) { state.villa = villa.name; state.villaPick = 'pick'; addService('villa'); toast(`${villa.name} · 상담 내용에 담았어요`); }
       goConsult();
     } else if (target.dataset.pkAsk) {  // 대표 상품 카드 (10/29): 풀빌라·골프·차량을 담고 상품 이름을 요청 사항에 적는다
       ['villa', 'golf', 'transfer'].forEach(addService);
@@ -2342,14 +2426,23 @@ function buildConsultPayload(raw, { id, page = '' } = {}) {
       state.services = [...form.querySelectorAll('[data-consult-service]:checked')].map(item => item.value);
       render();
     } else if (input.id === 'consult-date') state.date = input.value;
+    else if (input.name === 'consult-golf-pick' || input.name === 'consult-villa-pick') {
+      const key = input.name === 'consult-golf-pick' ? 'golf' : 'villa';
+      state[`${key}Pick`] = input.value;
+      if (input.value === 'recommend') state[key === 'golf' ? 'golfCourse' : 'villa'] = '';
+      render();
+      if (input.value === 'pick') $(key === 'golf' ? 'consult-golf-course' : 'consult-villa-name').focus({ preventScroll: true });
+    } else if (input.name === 'consult-pickup') { state.pickup = input.value; render(); }
   });
   form.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
-    const key = button.dataset.step, delta = Number(button.dataset.delta);
-    const limits = key === 'nights' ? [1, 30] : [1, 60];
+    const step = button.dataset.step, delta = Number(button.dataset.delta);
+    const key = step === 'golf' ? 'golfRounds' : step;
+    const limits = step === 'nights' ? [1, 30] : step === 'golf' ? [CONSULT_GOLF_ROUNDS.min, CONSULT_GOLF_ROUNDS.max] : [1, 60];
     state[key] = Math.min(limits[1], Math.max(limits[0], state[key] + delta));
     render();
   }));
-  $('consult-villa-clear').addEventListener('click', () => { state.villa = ''; render(); });
+  $('consult-golf-course').addEventListener('input', event => { state.golfCourse = event.target.value; });
+  $('consult-villa-name').addEventListener('input', event => { state.villa = event.target.value; });
   $('consult-name').addEventListener('input', () => { $('consult-name-error').hidden = true; });
 
   form.addEventListener('submit', event => {
@@ -3105,16 +3198,17 @@ function renderResult(r, {kakaoUrl, place = 'quick-quote', form = true}) {
     if (cd && date) { cd.value = date; fire(cd); }
     stepTo('nights', Number(document.getElementById('hv-nights').value));
     stepTo('people', Number(document.getElementById('hv-people').value));
+    if (golf > 0) stepTo('golf', golf);  // 12/11 상담 폼 골프 횟수 칸(＋/－)으로 그대로 옮김
+    const pick = car === 'car' || car === 'airport' ? 'yes' : car === 'none' ? 'no' : '';  // 기사 차량·공항만 = 공항 픽업 필요
+    const radio = pick && form.querySelector(`input[name="consult-pickup"][value="${pick}"]`);
+    if (radio && !radio.checked) { radio.checked = true; fire(radio); }
     const notes = document.getElementById('consult-notes');
     const qq = bar.dataset.qqText;
     if (notes && qq) {  // 조건을 바꿔 다시 누르면 예전 자동 견적 글은 새 것으로 바꾼다
       const rest = notes.value.replace(/\[홈페이지 자동 견적\][\s\S]*?· 홈페이지 예상[^\n]*\n?/, '').trim();
       notes.value = qq + (rest ? '\n' + rest : '');
       notes.dispatchEvent(new Event('input', { bubbles: true }));
-    } else if (notes && !qq && golf > 0 && !/골프 \d번/.test(notes.value)) {
-      notes.value = (`골프 ${golf}번` + (notes.value ? ' / ' + notes.value : ''));
-      notes.dispatchEvent(new Event('input', { bubbles: true }));
-    }
+    }  // 골프 횟수는 이제 상담 폼 골프 칸에 들어가므로 요청 사항에 '골프 N번'을 따로 적지 않음 (12/11)
     document.getElementById('consult')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 })();
