@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /go/
 Sitemap: https://clarksideph.com/sitemap.xml
+
+#DaumWebMasterTool:83448fab6a4be35aeebffbc14f9721dc79dc1ef4b4ba3b93cc24351b0bff359a:uEwY9d4V/BGPkzpGIDivrQ==
