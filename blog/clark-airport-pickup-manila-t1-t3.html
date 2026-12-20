@@ -156,14 +156,27 @@ img{max-width:100%;display:block}
   .hp-mbar .h{background:var(--forest);color:#fff}
 }
 @media print{.hp-top,.hp-mbar,.hp-side{display:none}.hp-grid{grid-template-columns:1fr}body{background:#fff}}
-.hp-hook{margin:18px 0 0;background:var(--forest);color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 6px 18px rgba(17,47,40,.18)}
-.hp-hook p{margin:0;font-size:16.5px;line-height:1.5}
-.hp-hook-tag{display:inline-block;background:var(--lime);color:var(--forest-deep);font-weight:800;font-size:13px;border-radius:999px;padding:2px 10px;margin-right:8px;vertical-align:2px}
-.hp-hook strong{color:var(--lime);font-size:1.12em;white-space:nowrap}
-.hp-hook-btns{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px}
-.hp-hook-go{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;background:#FEE500;color:#191919;font-weight:800;text-decoration:none;font-size:15.5px}
-.hp-hook-sub{color:var(--lime);font-size:14.5px;text-decoration:underline;padding:8px 0}
-@media (max-width:700px){.hp-hook{padding:14px 15px}.hp-hook p{font-size:15.5px}.hp-hook-go{width:100%;justify-content:center}}
+/* 12/21 후킹 개선: 가격 상자 = 작은 꼬리표 → 큰 금액(+원화 어림) → 포함 한 줄 → 노란 버튼. 폰 첫 화면 안에 버튼까지 보이게 */
+.hp-hook{margin:16px 0 0;background:var(--forest);color:#fff;border-radius:18px;padding:16px 18px 14px;box-shadow:0 8px 22px rgba(17,47,40,.2)}
+.hp-hook p{margin:0}
+.hp-hook .hp-hook-tag{display:inline-block;background:var(--lime);color:var(--forest-deep);font-weight:800;font-size:13px;line-height:1.4;border-radius:999px;padding:3px 11px;margin:0 0 8px}
+.hp-hook-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;line-height:1.15}
+.hp-hook-price span{font-size:16px;font-weight:700;color:#d6e6dc}
+.hp-hook-price strong{font-size:34px;font-weight:800;color:var(--lime);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hp-hook-price strong small{font-size:16px;font-weight:700;margin-left:3px;letter-spacing:0}
+.hp-hook-price em{font-style:normal;font-size:14.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border-radius:8px;padding:2px 8px;white-space:nowrap}
+.hp-hook .hp-hook-inc{font-size:15px;line-height:1.45;color:#e3ede7;margin-top:6px}
+.hp-hook .hp-hook-perk{font-size:14.5px;font-weight:800;color:var(--lime);margin-top:6px}
+.hp-hook .hp-hook-perk::before{content:'✓ '}
+.hp-hook-btns{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:12px}
+.hp-hook-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;background:#FEE500;color:#191919;font-weight:800;text-decoration:none;font-size:16.5px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.hp-hook-go svg{width:20px;height:20px;fill:#191919;flex:none}
+.hp-hook-go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.hp-hook-sub{color:var(--lime);font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+.hp-lead-after{margin-top:16px}
+.hp-intro .hp-lead{font-size:16.5px}
+.hp-hero h1 small{font-size:.56em;line-height:1.4;font-weight:700;color:#4c5f55;letter-spacing:-.02em;margin-top:6px}
+@media (max-width:700px){.hp-hook{padding:15px 15px 12px}.hp-hook-price strong{font-size:31px}.hp-hook-go{width:100%}.hp-hook-sub{width:100%;text-align:center}.hp-hero h1{font-size:25px}}
 /* 풀빌라 줄 ‹ › 버튼 (2026-12-10) */
 .hp-row-wrap{position:relative}
 .hp-row-nav{position:absolute;top:calc(50% - 40px);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#ffffffeb;color:var(--forest);font-size:28px;line-height:1;padding:0 0 4px;box-shadow:0 4px 14px #0003;cursor:pointer;transition:opacity .15s}
