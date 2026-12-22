@@ -264,6 +264,7 @@ footer p{color:#c9d6c6}
 .c-villa button{border:0;background:none;color:#6d7a70;font-size:14px;text-decoration:underline;cursor:pointer;min-height:40px}
 .c-trip{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
 .c-person{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.c-person.c-person-one{grid-template-columns:1fr} /* 12/22 연락처 칸 뺌 — 상담은 카톡 채널로만 */
 .c-field{display:flex;flex-direction:column;gap:7px;min-width:0}
 .c-field>span{font-size:15px;font-weight:600;color:#3b4a42}
 .c-field em{font-style:normal;font-weight:500;color:var(--muted);font-size:13px;margin-left:4px}
@@ -298,6 +299,7 @@ footer p{color:#c9d6c6}
 .consult-id{font-size:16px;color:var(--muted);margin:0 0 16px}
 .consult-id strong{color:var(--forest);font-size:18px;letter-spacing:.5px}
 .consult-next{font-size:16px;line-height:1.7;color:#3b4a42;margin:0 0 22px}
+.consult-next small{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
 .consult-preview-note{background:#fff6dc;color:#7a5b00;border-radius:10px;padding:10px 12px;font-size:13px;margin:0 0 16px;line-height:1.5}
 .consult-close{margin-top:10px;width:100%;min-height:50px;border:0;background:none;font:inherit;font-size:16px;color:var(--muted);cursor:pointer}
 body.consult-locked{overflow:hidden}
@@ -1107,7 +1109,7 @@ if(location.hash&&!/^#(plan|inquiry|guide)=/.test(location.hash))history.replace
 
 
  <section id="consult" class="consult-section" aria-labelledby="consult-title"><div class="section consult-inner">
- <div class="consult-head"><p class="eyebrow">카카오톡 상담</p><h2 id="consult-title">날짜와 인원만<br>보내 주세요.</h2><p class="consult-lead">필요한 것만 누르고 노란 버튼만 누르면 끝.<br>견적만 받아도 OK예요.</p>
+ <div class="consult-head"><p class="eyebrow">카카오톡 상담</p><h2 id="consult-title">날짜와 인원만<br>보내 주세요.</h2><p class="consult-lead">필요한 것만 누르고 카톡에서 <b>전송</b>만 누르면 끝.<br>견적만 받아도 OK예요.</p>
   <p class="perk"><b>공항 픽업·샌딩</b> 클락공항 편도 ₱1,000 · 승합 밴 1대<small>숙소+골프 같이 예약하면 도착 픽업 무료 · 솔라티 편도 ₱2,500</small></p>
   <ul class="consult-promise"><li><b>1</b>필요한 것 선택</li><li><b>2</b>날짜·인원 입력</li><li><b>3</b>카카오톡 상담 시작</li></ul>
  </div>
@@ -1135,17 +1137,16 @@ if(location.hash&&!/^#(plan|inquiry|guide)=/.test(location.hash))history.replace
    <div class="c-row c-pickup"><span class="c-row-label">공항 픽업·샌딩<small>클락공항 편도 ₱1,000</small></span><div class="c-seg" role="radiogroup" aria-label="공항 픽업·샌딩"><label class="c-opt"><input type="radio" name="consult-pickup" value="yes"><span>필요해요</span></label><label class="c-opt"><input type="radio" name="consult-pickup" value="no"><span>필요 없어요</span></label></div></div>
   </fieldset>
   <fieldset class="c-step"><legend><span class="c-num" id="consult-last-num">2</span>성함을 알려주세요</legend>
-   <div class="c-person">
+   <div class="c-person c-person-one">
     <label class="c-field"><span>성함</span><input type="text" id="consult-name" name="name" autocomplete="name" maxlength="40" placeholder="예: 김철수"></label>
-    <label class="c-field"><span>연락처 <em>선택</em></span><input type="tel" id="consult-contact" name="tel" autocomplete="tel" maxlength="60" placeholder="휴대폰 또는 카톡 ID"></label>
    </div>
    <p class="c-error" id="consult-name-error" role="alert" hidden>성함을 입력해 주세요.</p>
    <label class="c-field c-notes"><span>요청 사항 <em>선택</em></span><textarea id="consult-notes" rows="2" maxlength="800" placeholder="예: 새벽 도착, 골프백 4개, 아이 동반"></textarea></label>
    <input type="text" id="consult-hp" class="c-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   </fieldset>
   <button type="submit" class="kakao-button" id="consult-submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.4.1 5.5 0 10-3.5 10-7.8S17.5 3 12 3Z"/></svg>카톡으로 내 견적 받기</button>
-  <p class="consult-assure">누르면 고른 내용이 담당자에게 가고, 카톡 창이 열려요.</p>
-  <p class="consult-privacy">성함·연락처는 상담 안내에만 사용하며, 예약하지 않은 상담 기록은 접수일로부터 90일 뒤 삭제합니다.</p>
+  <p class="consult-assure">누르면 카톡 채널 상담창이 열려요. 거기서 <b>전송</b>을 눌러야 상담이 시작돼요.</p>
+  <p class="consult-privacy">성함은 상담 안내에만 사용하며, 예약하지 않은 상담 기록은 접수일로부터 90일 뒤 삭제합니다.</p>
   <div class="consult-alt"><button type="button" class="c-share" data-kshare><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 1 0-2.8-4M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm12 6a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>일행에게 카톡으로 공유</button><a class="c-call" id="consult-call" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화 상담</a></div>
  </form>
 </div></section>
@@ -1160,11 +1161,10 @@ if(location.hash&&!/^#(plan|inquiry|guide)=/.test(location.hash))history.replace
  <button type="button" class="kk-form" id="kk-form">날짜·인원부터 정리해서 보내기 ›</button>
 </div></div>
 <div class="consult-done" id="consult-done" role="dialog" aria-modal="true" aria-labelledby="consult-done-title" hidden><div class="consult-done-card">
- <div class="consult-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
  <p class="consult-preview-note" id="consult-preview-note" hidden>미리보기 화면 · 카카오 채널과 접수 시트 연결 전이라 실제로 전송되지는 않았어요</p>
- <h3 id="consult-done-title">상담 신청이 접수됐어요</h3>
+ <h3 id="consult-done-title">카톡에서 전송을 눌러 주세요</h3>
  <p class="consult-id">문의번호 <strong id="consult-id"></strong></p>
- <p class="consult-next" id="consult-next">카카오톡 상담창에서 <b>붙여넣기</b> 후 <b>전송</b>만 눌러주세요.<br>신청 내용은 이미 복사되어 있어요.</p>
+ <p class="consult-next" id="consult-next">카톡 상담창에 <b>붙여넣기</b> → <b>전송</b>을 눌러야<br>상담이 시작돼요. 고른 내용은 복사돼 있어요.<small>붙여넣기가 어려우시면 '안녕하세요'만 보내셔도 돼요.</small></p>
  <a class="kakao-button" id="consult-open-kakao" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.4.1 5.5 0 10-3.5 10-7.8S17.5 3 12 3Z"/></svg>카카오톡 상담창 열기</a>
  <button type="button" class="consult-close" id="consult-close">닫기</button>
 </div></div>
@@ -2431,7 +2431,7 @@ function buildConsultPayload(raw, { id, page = '' } = {}) {
   let lastSent = { key: '', id: '', at: 0 };
   let toastTimer;
 
-  const read = () => ({ ...state, name: $('consult-name').value, contact: $('consult-contact').value, notes: $('consult-notes').value });
+  const read = () => ({ ...state, name: $('consult-name').value, contact: '', notes: $('consult-notes').value });
 
   function render() {
     form.querySelectorAll('[data-consult-service]').forEach(input => { input.checked = state.services.includes(input.value); });
@@ -2614,7 +2614,7 @@ function buildConsultPayload(raw, { id, page = '' } = {}) {
     const openKakao = $('consult-open-kakao');
     openKakao.hidden = !settings.kakaoUrl;
     if (settings.kakaoUrl) openKakao.href = settings.kakaoUrl;
-    if (!settings.kakaoUrl) $('consult-next').innerHTML = '담당자가 확인 후 남겨주신 연락처로 안내드립니다.<br>신청 내용은 복사되어 있어요.';
+    if (!settings.kakaoUrl) $('consult-next').innerHTML = '카카오톡 채널에서 안내드립니다.<br>신청 내용은 복사되어 있어요.';
     $('consult-done').hidden = false;
     document.body.classList.add('consult-locked');
     $('consult-close').focus();
