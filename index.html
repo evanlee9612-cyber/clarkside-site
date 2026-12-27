@@ -890,7 +890,7 @@ mark{background:linear-gradient(transparent 62%,var(--coral-tint) 62%);color:inh
 #why .cs-svc .n{font-size:13px;display:inline-block;margin-right:6px;vertical-align:2px}
 #why .cs-svc h3{display:inline;font-size:16.5px;margin:0}
 #why .cs-svc p{margin-top:6px;font-size:13px;line-height:1.5}
-#why .cs-guides{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:18px -5% 0;padding:2px 5% 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#why .cs-guides{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:18px calc(-1*max(20px,4vw)) 0;padding:2px max(20px,4vw) 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #why .cs-guides::-webkit-scrollbar{display:none}
 #why .cs-guides>*{flex:none;white-space:nowrap}
 }
@@ -1019,9 +1019,12 @@ footer.rn-foot{padding:56px 0 0}
 .pk-tile[aria-current="true"]{box-shadow:0 0 0 3px var(--coral)}
 @media(hover:hover){.pk-tile:hover img{transform:scale(1.06)}}
 @media(max-width:900px){
-.pk-tiles{display:flex;overflow-x:auto;gap:10px;margin:0 -5.6% 18px;padding:2px 5.6% 6px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pk-tiles{display:flex;overflow-x:auto;gap:10px;margin:0 -5.55% 18px;padding:2px 5.55% 6px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .pk-tiles::-webkit-scrollbar{display:none}
 .pk-tile{flex:0 0 38%;min-height:104px;scroll-snap-align:start}
+}
+@media(min-width:801px) and (max-width:900px){
+.pk-tiles{margin:0 -4.34% 18px;padding:2px 4.34% 6px}
 }
 .pk-card{cursor:pointer}
 .pk-card.rn-picked{animation:rn-pick 1.5s ease}
@@ -1196,7 +1199,7 @@ html.rn-lock,html.rn-lock body{overflow:hidden}
  <section class="hero cs-hero" aria-labelledby="hero-title"><div class="cs-w">
   <h1 class="cs-kicker cs-h1">필리핀 클락 골프여행·풀빌라, 1인 총액 견적</h1>
   <p class="cs-title" id="hero-title">한국은 영하,<br>클락은 <mark>낮 28도</mark></p>
-  <p class="cs-sub">반팔 입고 54홀 + 풀빌라 3박,<br><b>1인 80만원</b>이면 끝 ⛳<small class="cs-fine">4인 기준 · 카트·캐디비 포함 · 항공·캐디팁·식사 별도 · 1인 ₱36,250(환율 22원 기준)</small></p>
+  <p class="cs-sub">반팔 입고 54홀 + 풀빌라 3박,<br><b>1인 80만원</b>이면 끝<small class="cs-fine">4인 기준 · 카트·캐디비 포함 · 항공·캐디팁·식사 별도 · 1인 ₱36,250(환율 22원 기준)</small></p>
   <div class="cs-acts"><a class="cs-btn cs-btn-coral cs-btn-tall" href="#quick-quote" data-place="hero-quote"><span class="cs-btn-2l"><small>30초, 날짜·인원만 고르면 끝</small>우리 일행 금액 계산하기</span></a><a class="cs-btn cs-btn-line" href="#packages" data-place="hero-packages">패키지 6가지 먼저 볼게요</a></div>
   <p class="ad-trust ad-checks cs-proof"><span><a href="#reviews" data-place="hero-reviews">손님 후기 101개</a></span><span>견적만 받아도 OK</span><span>클락 현지 한국인 담당</span></p>
   <div class="cs-shot"><picture><source media="(max-width:700px)" type="image/webp" srcset="assets/golf/the-vista-m.webp" width="800" height="533"><source media="(max-width:700px)" srcset="assets/golf/the-vista-m.jpg" width="800" height="533"><source type="image/webp" srcset="assets/golf/the-vista.webp" width="1200" height="800"><img src="assets/golf/the-vista.jpg" alt="호수 너머 그린과 야자수, 산이 보이는 골프장에서 티샷하는 골퍼" width="1200" height="800" fetchpriority="high"></picture>
@@ -1213,7 +1216,7 @@ html.rn-lock,html.rn-lock body{overflow:hidden}
 <template id="ad-hero-golf">
   <p class="cs-kicker cs-h1" data-h1>클락 골프여행, 1인 총액 견적</p>
   <p class="cs-title">한국은 영하,<br>클락은 <mark>낮 28도</mark></p>
-  <p class="cs-sub">풀빌라 3박 + 골프 3번,<br><b>1인 80만원</b>에 카트·캐디비까지 ⛳<small class="cs-fine">SH 4인 각방 · ₱36,250(환율 22원) · 항공·캐디팁·기름값 별도</small></p>
+  <p class="cs-sub">풀빌라 3박 + 골프 3번,<br><b>1인 80만원</b>에 카트·캐디비까지<small class="cs-fine">SH 4인 각방 · ₱36,250(환율 22원) · 항공·캐디팁·기름값 별도</small></p>
   <div class="cs-acts"><a class="cs-btn cs-btn-kakao cs-btn-tall" href="https://pf.kakao.com/_YxcNmX/chat" target="_blank" rel="noopener" data-place="ad-hero-golf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.4.1 5.5 0 10-3.5 10-7.8S17.5 3 12 3Z"/></svg><span class="cs-btn-2l"><small>날짜·인원만 보내면 끝</small>카톡으로 우리 일행 견적 받기</span></a><a class="cs-btn cs-btn-line" href="#golf" data-place="ad-hero-golf-fees">그린피 표 먼저 볼게요</a></div>
   <p class="ad-trust ad-checks"><span>견적만 받아도 OK</span><span>현지 한국인 담당</span><span>손님 후기 101개</span></p>
   <div class="cs-shot"><picture><source media="(max-width:700px)" type="image/webp" srcset="assets/golf/the-vista-m.webp" width="800" height="533"><img src="assets/golf/the-vista.jpg" alt="호수 너머 그린과 야자수, 산이 보이는 골프장에서 티샷하는 골퍼" width="1200" height="800" fetchpriority="high"></picture>
@@ -1224,7 +1227,7 @@ html.rn-lock,html.rn-lock body{overflow:hidden}
 <template id="ad-hero-course">
   <p class="cs-kicker cs-h1" data-h1>클락 골프장 그린피·티타임 예약</p>
   <p class="cs-title">클락 그린피<br>평일 <mark>5만원대</mark>부터</p>
-  <p class="cs-sub">골프장 <b>9곳</b> 그린피, 표로 다 공개해요 ⛳<small class="cs-fine">평일 1인 ₱2,400부터(환율 22원) · 카트·캐디비 별도</small></p>
+  <p class="cs-sub">골프장 <b>9곳</b> 그린피, 표로 다 공개해요<small class="cs-fine">평일 1인 ₱2,400부터(환율 22원) · 카트·캐디비 별도</small></p>
   <div class="cs-acts"><a class="cs-btn cs-btn-kakao cs-btn-tall" href="https://pf.kakao.com/_YxcNmX/chat" target="_blank" rel="noopener" data-place="ad-hero-course"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.4.1 5.5 0 10-3.5 10-7.8S17.5 3 12 3Z"/></svg><span class="cs-btn-2l"><small>날짜만 보내면 끝</small>카톡으로 티타임 확인하기</span></a><a class="cs-btn cs-btn-line" href="#golf" data-place="ad-hero-course-fees">9곳 그린피 표 먼저 볼게요</a></div>
   <p class="ad-trust ad-checks"><span>견적만 받아도 OK</span><span>현지 한국인 담당</span><span>손님 후기 101개</span></p>
   <div class="cs-shot"><picture><source media="(max-width:700px)" type="image/webp" srcset="assets/golf/the-vista-m.webp" width="800" height="533"><img src="assets/golf/the-vista.jpg" alt="호수 너머 그린과 야자수, 산이 보이는 골프장에서 티샷하는 골퍼" width="1200" height="800" fetchpriority="high"></picture>
@@ -1235,7 +1238,7 @@ html.rn-lock,html.rn-lock body{overflow:hidden}
 <template id="ad-hero-solo">
   <p class="cs-kicker cs-h1" data-h1>클락 1인 골프여행·조인</p>
   <p class="cs-title">혼자 오셔도<br>클락 골프 <mark>OK</mark></p>
-  <p class="cs-sub">3박 골프 3번·숙소·차량 <b>1인 122만원</b> ⛳<span class="ad-ticks"><span>혼자 <b>코리아CC</b> 5:45·13:30 이후</span><span>조인 <b>미모사·한리저브</b></span></span><small class="cs-fine">예) 코리아CC 2번+미모사 1번 · 카트·캐디비 포함 ₱55,600(환율 22원)</small></p>
+  <p class="cs-sub">3박 골프 3번·숙소·차량 <b>1인 122만원</b><span class="ad-ticks"><span>혼자 <b>코리아CC</b> 5:45·13:30 이후</span><span>조인 <b>미모사·한리저브</b></span></span><small class="cs-fine">예) 코리아CC 2번+미모사 1번 · 카트·캐디비 포함 ₱55,600(환율 22원)</small></p>
   <div class="cs-acts"><a class="cs-btn cs-btn-kakao cs-btn-tall" href="https://pf.kakao.com/_YxcNmX/chat" target="_blank" rel="noopener" data-place="ad-hero-solo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.4.1 5.5 0 10-3.5 10-7.8S17.5 3 12 3Z"/></svg><span class="cs-btn-2l"><small>날짜만 보내면 끝</small>카톡으로 내 일정 견적 받기</span></a><a class="cs-btn cs-btn-line" href="#golf" data-place="ad-hero-solo-fees">그린피 먼저 볼게요</a></div>
   <p class="ad-trust ad-checks"><span>견적만 받아도 OK</span><span>현지 한국인 담당</span><span>손님 후기 101개</span></p>
   <div class="cs-shot"><img src="assets/golf/hann-reserve.jpg" alt="클락 한리저브 골프장 페어웨이와 바위, 구름 걸린 산이 보이는 실제 사진" width="1200" height="800" fetchpriority="high">
@@ -1271,7 +1274,7 @@ html.rn-lock,html.rn-lock body{overflow:hidden}
 <template id="ad-hero-group">
   <p class="cs-kicker cs-h1" data-h1>클락 골프 단체 모임, 10명 이상 각방</p>
   <p class="cs-title">10명 골프 모임<br>전원 <mark>각방</mark> OK</p>
-  <p class="cs-sub">풀빌라 2채·조식·기사 차 2대,<br>3박 골프 3번 <b>1인 79만원</b> ⛳<small class="cs-fine">SH 5룸 2채 · 카트·캐디비 포함 ₱35,880(환율 22원) · 12명은 일부 2인 1실</small></p>
+  <p class="cs-sub">풀빌라 2채·조식·기사 차 2대,<br>3박 골프 3번 <b>1인 79만원</b><small class="cs-fine">SH 5룸 2채 · 카트·캐디비 포함 ₱35,880(환율 22원) · 12명은 일부 2인 1실</small></p>
   <div class="cs-acts"><a class="cs-btn cs-btn-kakao cs-btn-tall" href="https://pf.kakao.com/_YxcNmX/chat" target="_blank" rel="noopener" data-place="ad-hero-group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.4.1 5.5 0 10-3.5 10-7.8S17.5 3 12 3Z"/></svg><span class="cs-btn-2l"><small>인원·날짜만 보내면 끝</small>카톡으로 단체 견적 받기</span></a><a class="cs-btn cs-btn-line" href="#packages" data-place="ad-hero-group-pkg">단체 상품 먼저 볼게요</a></div>
   <p class="ad-trust ad-checks"><span>견적만 받아도 OK</span><span>현지 한국인 담당</span><span>손님 후기 101개</span></p>
   <div class="cs-shot"><img src="assets/villas/sh-12.jpg" alt="SH 풀빌라 5룸 빌라 12인용 긴 대리석 식탁과 거실 실제 사진" width="1200" height="800" fetchpriority="high">

@@ -874,7 +874,7 @@ mark{background:linear-gradient(transparent 62%,var(--coral-tint) 62%);color:inh
 #why .cs-svc .n{font-size:13px;display:inline-block;margin-right:6px;vertical-align:2px}
 #why .cs-svc h3{display:inline;font-size:16.5px;margin:0}
 #why .cs-svc p{margin-top:6px;font-size:13px;line-height:1.5}
-#why .cs-guides{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:18px -5% 0;padding:2px 5% 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#why .cs-guides{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:18px calc(-1*max(20px,4vw)) 0;padding:2px max(20px,4vw) 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #why .cs-guides::-webkit-scrollbar{display:none}
 #why .cs-guides>*{flex:none;white-space:nowrap}
 }
@@ -1003,9 +1003,12 @@ footer.rn-foot{padding:56px 0 0}
 .pk-tile[aria-current="true"]{box-shadow:0 0 0 3px var(--coral)}
 @media(hover:hover){.pk-tile:hover img{transform:scale(1.06)}}
 @media(max-width:900px){
-.pk-tiles{display:flex;overflow-x:auto;gap:10px;margin:0 -5.6% 18px;padding:2px 5.6% 6px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pk-tiles{display:flex;overflow-x:auto;gap:10px;margin:0 -5.55% 18px;padding:2px 5.55% 6px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .pk-tiles::-webkit-scrollbar{display:none}
 .pk-tile{flex:0 0 38%;min-height:104px;scroll-snap-align:start}
+}
+@media(min-width:801px) and (max-width:900px){
+.pk-tiles{margin:0 -4.34% 18px;padding:2px 4.34% 6px}
 }
 .pk-card{cursor:pointer}
 .pk-card.rn-picked{animation:rn-pick 1.5s ease}
