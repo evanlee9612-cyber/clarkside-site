@@ -1164,6 +1164,25 @@ html.rn-lock,html.rn-lock body{overflow:hidden}
 .rn-word.rn-rise:not(.rn-up) span{transform:translateY(105%)}
 .villa-map{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;min-height:40px;margin:2px 0 4px;font-size:13.5px;font-weight:650;color:var(--forest,#1f4d3a);text-decoration:none;border-bottom:1px solid currentColor;line-height:1.2;padding-top:6px}
 .villa-map:hover{opacity:.8}
+.cs-band{display:none}
+.mobile-cost-bar .m-kakao::after{animation:none;display:none}
+.cs-shot img{transition:none}
+@media(hover:hover){.cs-shot:hover img{transform:none}}
+.cs-hero .cs-badge{transform:none;width:auto;height:auto;border-radius:12px;top:auto;right:auto;left:20px;bottom:20px;padding:12px 16px;background:#102c25e6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}
+.cs-hero .cs-badge b{font:800 22px/1.1 var(--sans);letter-spacing:-.02em}
+.cs-hero .cs-badge span{margin:0;font-size:12.5px;font-weight:600;opacity:.85}
+@media(min-width:1000px){.cs-hero .cs-badge{left:28px;bottom:28px}.cs-hero .cs-tags{display:none}}
+@media(max-width:700px){
+.hero.cs-hero{padding-top:0}
+.cs-hero .cs-w{display:flex;flex-direction:column}
+.cs-hero .cs-shot{order:-1;margin:0 calc(50% - 50vw) 26px;border-radius:0;aspect-ratio:4/3;box-shadow:none}
+.cs-hero .cs-shot img[src*="the-vista"]{object-position:22% 45%}
+.cs-hero .cs-badge{left:5vw;bottom:16px;padding:10px 14px}
+.cs-hero .cs-badge b{font-size:19px}
+.cs-hero .cs-badge span{font-size:12px}
+.cs-hero .cs-title{font-size:clamp(30px,8.2vw,40px)}
+.cs-hero .cs-sub{margin:14px 0 20px}
+}
 @media(max-width:700px){:root{--hero-image:url("hero-m.jpg")}}</style>
 </head>
 <body>
@@ -3634,7 +3653,7 @@ function renderResult(r, {kakaoUrl, place = 'quick-quote', form = true}) {
   // ① 작아지는 첫 화면: 폰에서 사진이 화면 가득(풀블리드) → 스크롤하면 둥근 카드로 작아짐. 레이아웃은 그대로(transform만) → 화면 밀림 0
   try {
     const shot = document.querySelector('.cs-hero .cs-shot');
-    if (shot && !reduce && window.matchMedia('(max-width:700px)').matches) {
+    if (false && shot && !reduce && window.matchMedia('(max-width:700px)').matches) {  // 12/28 Evan '애매한 무빙' → 끔(되돌리기 = false && 빼기)
       shot.classList.add('rn-shrink');
       let raf = 0;
       const paint = () => {
