@@ -990,6 +990,110 @@ footer.rn-foot{padding:56px 0 0}
 .pk-section>.section{padding-top:52px;padding-bottom:44px}
 .discovery-section{padding-top:52px!important;padding-bottom:44px!important}
 }
+@media(max-width:700px){
+.cs-hero{overflow-x:clip}
+.cs-hero .cs-shot.rn-shrink{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:calc(var(--p,0) * 26px);transform:scale(calc(1 - var(--p,0) * .1));transform-origin:50% 50%;will-change:transform;box-shadow:none}
+.cs-hero .cs-shot.rn-shrink .cs-badge{right:calc(14px + 5vw)}
+.cs-hero .cs-tags{display:none}
+}
+.rn-quick{padding:22px 0 26px}
+.rn-icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rn-icons a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:88px;padding:12px 4px;border-radius:18px;background:#fff;border:1px solid var(--line);color:var(--forest);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.rn-icons a:active{transform:scale(.96)}
+@media(hover:hover){.rn-icons a:hover{transform:translateY(-2px);box-shadow:0 12px 24px -16px #10302766}}
+.rn-icons svg{width:30px;height:30px;fill:none;stroke:var(--coral);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rn-icons b{font-size:14px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.rn-bubble{display:flex;align-items:center;gap:10px;margin-top:14px;padding:14px 16px;border-radius:20px 20px 20px 6px;background:#FEE500;color:#191919;text-decoration:none;box-shadow:0 10px 24px -16px #8a7a0099}
+.rn-bubble-in{display:flex;align-items:center;gap:9px;flex:1;min-width:0;font-size:14.5px;line-height:1.45}
+.rn-bubble-in svg{flex:none;width:22px;height:22px;fill:#191919}
+.rn-bubble-in b{display:block;font-weight:800}
+.rn-bubble-go{flex:none;font-size:13.5px;font-weight:800;padding:7px 12px;border-radius:999px;background:#191919;color:#FEE500}
+@media(min-width:901px){.rn-quick .cs-w{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center}.rn-bubble{margin-top:0}}
+@media(max-width:360px){.rn-icons{gap:6px}.rn-icons b{font-size:12.5px}.rn-bubble-in{font-size:13.5px}}
+.pk-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 26px}
+.pk-tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:120px;padding:12px 13px;border-radius:18px;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate;background:var(--forest)}
+.pk-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.pk-tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0000 25%,#0f2a22d9)}
+.pk-tile b{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.pk-tile small{font-size:12.5px;opacity:.9;margin-top:2px}
+.pk-tile[aria-current="true"]{box-shadow:0 0 0 3px var(--coral)}
+@media(hover:hover){.pk-tile:hover img{transform:scale(1.06)}}
+@media(max-width:900px){
+.pk-tiles{display:flex;overflow-x:auto;gap:10px;margin:0 -5.6% 18px;padding:2px 5.6% 6px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pk-tiles::-webkit-scrollbar{display:none}
+.pk-tile{flex:0 0 38%;min-height:104px;scroll-snap-align:start}
+}
+.pk-card{cursor:pointer}
+.pk-card.rn-picked{animation:rn-pick 1.5s ease}
+@keyframes rn-pick{0%,100%{box-shadow:0 0 0 0 #ff6b4200}25%{box-shadow:0 0 0 4px var(--coral)}}
+html.rn-lock,html.rn-lock body{overflow:hidden}
+.rn-sheet{position:fixed;inset:0;z-index:200}
+.rn-sheet[hidden]{display:none}
+.rn-sheet-bg{position:absolute;inset:0;background:#0b1f19;opacity:0;transition:opacity .3s}
+.rn-sheet.is-open .rn-sheet-bg{opacity:.55}
+.rn-sheet-panel{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:600px;max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;background:var(--paper,#fffaf2);border-radius:26px 26px 0 0;box-shadow:0 -20px 60px -20px #0006;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.rn-sheet.is-open .rn-sheet-panel{transform:translateY(0)}
+.rn-sheet-grab{display:flex;justify-content:center;padding:10px 0 4px;cursor:grab;touch-action:none}
+.rn-sheet-grab i{width:44px;height:5px;border-radius:9px;background:#0f2a2233}
+.rn-sheet-x{position:absolute;right:12px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 14px -6px #0004;z-index:2}
+.rn-sheet-body{overflow-y:auto;overscroll-behavior:contain;padding:6px 20px 16px;-webkit-overflow-scrolling:touch}
+.rn-sheet-photo{position:relative;margin:4px 0 14px;border-radius:18px;overflow:hidden;aspect-ratio:16/9}
+.rn-sheet-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.rn-sheet-photo .pk-code{position:absolute;left:12px;top:12px}
+.rn-sheet-body .pk-tag{margin:0}
+.rn-sheet-body h3{margin:6px 0 10px;font-size:21px;line-height:1.3;letter-spacing:-.03em;color:var(--ink)}
+.rn-sheet-body .pk-facts{margin:0 0 10px}
+.rn-sheet-body .pk-price{margin:0}
+.rn-sheet-body .pk-inc{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.rn-sheet-body .pk-inc ul,.rn-sheet-body .pk-inc ol{margin:6px 0 12px}
+.rn-sheet-foot{padding:12px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:inherit;display:grid;gap:8px;text-align:center}
+.rn-sheet-kakao{display:flex!important;width:100%;min-height:56px;justify-content:center;align-items:center;gap:8px;border-radius:999px;font-size:17px;font-weight:800}
+.rn-sheet-kakao svg{width:21px;height:21px;fill:#191919}
+.rn-sheet-note{margin:0;font-size:12.5px;color:var(--muted)}
+.rn-sheet-form{font-size:14px;font-weight:700;color:var(--forest);padding:6px}
+@media(prefers-reduced-motion:reduce){.rn-sheet-panel,.rn-sheet-bg{transition:none}}
+.cw-on>fieldset.c-step{display:none}
+.cw-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.cw-bar{flex:1;height:8px;border-radius:9px;background:#0f2a221a;overflow:hidden}
+.cw-bar i{display:block;height:100%;width:25%;border-radius:inherit;background:var(--coral);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.cw-count{font-size:13px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.cw-step{animation:cw-in .3s ease}
+.cw-step[hidden]{display:none}
+@keyframes cw-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.cw-q{margin:0 0 4px;font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--ink);outline:none}
+.cw-hint{margin:0 0 16px;font-size:13.5px;color:var(--muted)}
+.cw-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.cw-chips button{min-width:64px;min-height:48px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:15.5px;font-weight:700;color:var(--ink);cursor:pointer}
+.cw-chips button[aria-pressed="true"]{border-color:var(--forest);background:var(--forest);color:#fff}
+.cw-step .c-field{margin-bottom:12px}
+.cw-step .c-stepper output{font-size:20px;font-weight:800}
+.cw-step>fieldset{border:0;padding:0;margin:0;min-width:0}
+.cw-step>fieldset>legend{display:none}
+.cw-nav{display:flex;gap:10px;margin:18px 0 6px}
+.cw-nav button{min-height:56px;border-radius:16px;font-size:16.5px;font-weight:800;cursor:pointer;border:0}
+.cw-next{flex:1;background:var(--forest);color:#fff}
+.cw-back{flex:0 0 auto;padding:0 18px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.cw-step[data-cw="4"] .cw-nav{justify-content:center;margin:4px 0 0}
+.cw-step[data-cw="4"] .cw-back{min-height:44px;box-shadow:none;background:none;font-size:14.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.cw-shake{animation:cw-shake .38s}
+@keyframes cw-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#consult-submit.cw-sent{background:var(--forest)!important;color:#fff!important}
+.cw-check{display:inline-block;width:18px;height:10px;margin-right:9px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-3px) rotate(-45deg)}
+@media(prefers-reduced-motion:reduce){.cw-step,.cw-shake{animation:none}.cw-bar i{transition:none}}
+@media(max-width:900px){
+.site-header .header-kakao{display:inline-flex!important;align-items:center;gap:5px;margin-left:auto;margin-right:8px;padding:0 13px!important;height:40px;min-height:40px;border-radius:999px!important;background:#FEE500!important;color:#191919!important;font-size:13.5px!important;font-weight:800}
+.site-header .header-kakao svg{fill:#191919;width:17px;height:17px}
+}
+@media(max-width:900px){
+.site-header .menu-toggle{order:3;font-size:0!important;gap:0!important;width:44px;min-width:44px;height:40px;min-height:40px;padding:0!important}
+.site-header .menu-toggle span{font-size:19px}
+.site-header .header-kakao{order:2}
+}
+@media(max-width:374px){.site-header .header-kakao{width:40px;padding:0!important;justify-content:center;font-size:0!important;gap:0}.site-header .header-kakao svg{width:19px;height:19px}.site-header .header-kakao{margin-right:6px}}
+.mobile-cost-bar .m-kakao{position:relative;isolation:isolate}
+.mobile-cost-bar .m-kakao::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;animation:rn-pulse 2.6s ease-out infinite}
+@keyframes rn-pulse{0%{box-shadow:0 0 0 0 #fee500b3}70%,100%{box-shadow:0 0 0 12px #fee50000}}
+@media(prefers-reduced-motion:reduce){.mobile-cost-bar .m-kakao::after{animation:none}}
 @media(max-width:700px){:root{--hero-image:url("hero-m.jpg")}}</style>
 </head>
 <body>
@@ -1099,6 +1203,11 @@ var r=document.documentElement;r.classList.add('ad-visit');r.setAttribute('data-
 if(location.hash&&!/^#(plan|inquiry|guide)=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
 }catch(e){}})();</script>
 
+ <!-- 12/27 레퍼런스 3차: 첫 화면 바로 아래 아이콘 4개 + 카톡 말풍선 한 줄 (사진 위 태그 4개는 폰에서 이걸로 대신) -->
+ <nav class="rn-quick" aria-label="바로 가기"><div class="cs-w">
+  <div class="rn-icons"><a href="/golf/" data-place="home-icon-golf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3l10 4-10 4"/><ellipse cx="12" cy="20.5" rx="8" ry="1.6"/></svg><b>골프</b></a><a href="/villas/" data-place="home-icon-villas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v6h14v-6"/><path d="M2 20c2 0 2-1.4 4-1.4S8 20 10 20s2-1.4 4-1.4 2 1.4 4 1.4 2-1.4 4-1.4"/></svg><b>풀빌라</b></a><a href="/airport/" data-place="home-icon-airport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 16.5 21 9.6a1.8 1.8 0 0 0-1.4-3.3L14 7.6 8.6 3.4 6.6 4l3.2 4.7-4.4 1.1L3.4 8 2 8.6l2.4 4.2"/><path d="M3 21h18"/></svg><b>공항 픽업</b></a><a href="#packages" data-pk-go="G" data-place="home-icon-group"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><path d="M15.5 14.2c3 0 5.5 2 5.5 5.3"/></svg><b>단체</b></a></div>
+  <a class="rn-bubble" href="https://pf.kakao.com/_YxcNmX/chat" target="_blank" rel="noopener" data-place="home-bubble"><span class="rn-bubble-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.4.1 5.5 0 10-3.5 10-7.8S17.5 3 12 3Z"/></svg><span>“1월 4명 3박, 골프 3번이요”<b>이 한 줄이면 견적 받아요</b></span></span><span class="rn-bubble-go">카톡 →</span></a>
+ </div></nav>
  <div class="cs-band" aria-hidden="true"><div><span>미모사</span><em>✦</em><span>코리아CC</span><em>✦</em><span>썬밸리</span><em>✦</em><span>더비스타</span><em>✦</em><span>한리저브</span><em>✦</em><span>베버리</span><em>✦</em><span>프라데라</span><em>✦</em><span>코코밸리</span><em>✦</em><span>SH</span><em>✦</em><span>엠타운 골드</span><em>✦</em><span>자이 풀빌라</span><em>✦</em><span>베스트 풀빌라</span><em>✦</em><span>네모풀빌라</span><em>✦</em><span>나인풀빌라</span><em>✦</em><span>코코넛 풀빌라</span><em>✦</em><span>미모사</span><em>✦</em><span>코리아CC</span><em>✦</em><span>썬밸리</span><em>✦</em><span>더비스타</span><em>✦</em><span>한리저브</span><em>✦</em><span>베버리</span><em>✦</em><span>프라데라</span><em>✦</em><span>코코밸리</span><em>✦</em><span>SH</span><em>✦</em><span>엠타운 골드</span><em>✦</em><span>자이 풀빌라</span><em>✦</em><span>베스트 풀빌라</span><em>✦</em><span>네모풀빌라</span><em>✦</em><span>나인풀빌라</span><em>✦</em><span>코코넛 풀빌라</span><em>✦</em></div></div>
  <section class="cs-sec" id="why"><div class="cs-w">
   <div class="cs-head"><div><p class="cs-kicker">이렇게 챙겨 드려요</p><h2>숙소부터 티타임, 공항까지<br>카톡 한 곳에서</h2></div><p>날짜·인원만 알려 주세요. 빈 방·티타임은 현지에서 직접 확인해요.</p></div>
@@ -1114,7 +1223,7 @@ if(location.hash&&!/^#(plan|inquiry|guide)=/.test(location.hash))history.replace
  </div></section>
  <div class="cs-w" id="quick-quote"><div class="qq"><div class="qq-head"><p class="cs-kicker">자동 견적 · 30초</p><h2>우리 일행 1인 금액,<br><em>바로 계산해 보세요</em></h2><p class="cs-demo-p">공개한 판매가 그대로, 날짜·인원만 고르면 끝.</p></div><form class="qq-form" id="hero-bar" aria-label="자동 견적 조건"><label class="qq-f"><span>도착일</span><input type="date" id="hv-date" min="2026-12-27" max="2028-12-31"></label><label class="qq-f"><span>일정</span><select id="hv-nights"><option value="2">2박 4일</option><option value="3" selected>3박 5일</option><option value="4">4박 6일</option><option value="5">5박 7일</option><option value="6">6박 8일</option></select></label><label class="qq-f"><span>인원</span><select id="hv-people"><option value="2">2명</option><option value="3">3명</option><option value="4" selected>4명</option><option value="5">5명</option><option value="6">6명</option><option value="7">7명</option><option value="8">8명</option><option value="9">9명</option><option value="10">10명</option><option value="11">11명</option><option value="12">12명</option></select></label><label class="qq-f"><span>골프</span><select id="hv-golf"><option value="0">안 쳐요</option><option value="1">1번</option><option value="2">2번</option><option value="3" selected>3번</option><option value="4">4번</option><option value="5">5번</option></select></label><label class="qq-f"><span>풀빌라</span><select id="qq-villa"><option value="coco-valley">코코밸리 · 1인 ₱38,500</option><option value="sh-villa" selected>SH · 1인 ₱36,250</option><option value="gold-villa">엠타운 골드 · 1인 ₱34,750</option><option value="xi-villa">자이(XI) 풀빌라 · 1인 ₱37,750</option><option value="best-villa">베스트 풀빌라 · 1인 ₱34,000</option><option value="nemo-villa">네모풀빌라 · 1인 ₱34,750</option><option value="nine-villa">나인풀빌라 · 1인 ₱37,000</option><option value="coconut-villa">코코넛 풀빌라 · 1인 ₱35,500</option><option value="none">숙소는 따로 (골프·차량만)</option></select></label><label class="qq-f"><span>방 배정</span><select id="qq-room"><option value="single" selected>1인 1실</option><option value="shared">2인 1실 (부부·친구)</option></select></label><label class="qq-f"><span>골프장</span><select id="qq-tier"><option value="popular" selected>클락 인기 코스</option><option value="premium">한리저브 1번 포함</option><option value="value">실속 코스</option></select></label><label class="qq-f"><span>차량</span><select id="qq-car"><option value="car" selected>기사 차량 (공항 픽업·샌딩 포함)</option><option value="airport">공항 픽업·샌딩만</option><option value="none">필요 없음</option></select></label></form><div class="qq-card" id="qq-result" aria-live="polite"><p class="qq-sum-line">날짜 미정 · 3박 5일 · 4명 · 골프 3번</p><div class="qq-price"><small>1인 예상 금액</small><strong>₱36,250</strong><span class="qq-krw">1인 약 80만원 (카트·캐디비 포함 · 환율 22원)</span></div><p class="qq-split">미리 결제 ₱30,900 + 골프장 현장 결제 ₱5,350<small>(카트·캐디 등)</small></p><p class="qq-perk">숙소 + 골프 같이 예약 → 클락공항 도착 픽업 무료</p><ul class="qq-notes"><li>날짜를 안 고르셔서 1/13(수) 도착 기준이에요. 주말 골프는 그린피 추가.</li></ul><details class="qq-more"><summary>계산 내역 보기</summary><ul class="qq-lines"><li><span><b>숙소</b> SH · 5룸 빌라 · 4룸 사용 · 조식 포함<small>1박 ₱18,000 × 3박</small></span><em>₱54,000</em></li><li><span><b>골프</b> 1/14(목) 미모사 18홀<small>평일 그린피 ₱4,600 × 4명</small></span><em>₱18,400</em></li><li><span><b>골프</b> 1/15(금) 더비스타 18홀<small>평일 그린피 ₱4,900 × 4명</small></span><em>₱19,600</em></li><li><span><b>골프</b> 1/16(토) 로얄센트럴 18홀<small>주말 그린피 ₱4,800 × 4명</small></span><em>₱19,200</em></li><li><span><b>차량</b> 중형 승합 밴 기사 포함 (11~12인승)<small>1일 ₱3,500 × 3일 (골프 날)</small></span><em>₱10,500</em></li><li><span><b>기사 식대</b> 차량 이용일<small>1일 ₱300 × 3일</small></span><em>₱900</em></li><li><span><b>공항 픽업</b> 클락공항 → 숙소<small>숙소+골프 예약 혜택</small></span><em>무료</em></li><li><span><b>귀국 샌딩</b> 숙소 → 클락공항<small>편도 ₱1,000 × 1대</small></span><em>₱1,000</em></li><li class="qq-onsite"><span><b>골프장 현장 결제</b> 카트·캐디·보험 등<small>요금표 기준 · 2인 1카트 · 미모사 ₱1,700 / 더비스타 ₱1,600 / 로얄센트럴 ₱2,050 (1인)</small></span><em>₱21,400</em></li><li class="qq-sum"><span><b>합계</b> ₱145,000 ÷ 4명</span><em>1인 ₱36,250</em></li></ul><p class="qq-exc">불포함: 항공권(직접 예약 · 추천 편 안내) · 캐디팁(1라운드 ₱100~300, 손님 재량) · 기름값(실비) · 톨비 · 식사·개인 경비</p></details><a class="qq-cta" href="https://pf.kakao.com/_YxcNmX/chat" target="_blank" rel="noopener" data-place="quick-quote">이 금액으로 카톡 견적 받기</a><p class="qq-cta-note">조건이 자동 복사돼요 → 카톡에 붙여넣기만 · 견적만 받아도 OK</p><p class="qq-fine">예상 금액이에요. 빈 방·티타임 확인 후 카톡 견적(원화 총액)으로 확정해요. <button type="button" class="qq-link" data-qq-form>카톡이 어려우면 상담 신청서로 →</button></p></div></div></div>
 
- <section id="packages" class="pk-section" aria-labelledby="packages-title"><div class="section"><div class="section-top"><div><p class="eyebrow">대표 상품</p><h2 id="packages-title">혼자부터 10명 모임까지, 클락 골프 패키지 6가지</h2></div><p class="section-description">골프장 현장비(카트·캐디)까지 넣은 <b>1인 총액</b>이에요. 날짜를 주시면 그 날짜로 다시 계산해 드려요.</p></div><div class="pk-grid"><article class="pk-card"><figure class="pk-photo"><img src="assets/villas/sh-cover.jpg" alt="SH 풀빌라 풀빌라" loading="lazy" decoding="async" width="1200" height="800"><span class="pk-code">상품 A</span></figure><div class="pk-body"><span class="pk-tag">4명 · 1인 1실 · 조식</span><h3>4인 골프 3박5일 조식 포함 (SH 풀빌라)</h3><ul class="pk-facts"><li>3박 5일</li><li>골프 54홀</li><li>4명</li><li>중형 승합 밴</li></ul><div class="pk-price"><small>1인 총예산</small><strong>₱36,250</strong><span>· 약 80만원 (카트·캐디비 포함)</span></div><p class="pk-basis">1월 수요일 출발 기준 · 카트·캐디비까지</p><details class="pk-more"><summary>포함 · 불포함 · 일정 보기</summary><div class="pk-inc"><p class="pk-blurb">SH 5룸 빌라에서 4명이 한 방씩, 매일 아침 조식까지. 미모사·더비스타·로얄센트럴 3번.</p><p class="pk-split">미리 결제 ₱30,900 + 골프장 현장 결제 ₱5,350<small>(카트·캐디 등)</small></p><p class="pk-split">캐디팁·기름값까지 넣으면 1인 ₱37,100~37,700</p><b>포함</b><ul><li>SH 풀빌라 3박 (5룸 빌라 중 4룸 사용, 1인 1실)</li><li>매일 조식 (4명 모두)</li><li>골프 3라운드 그린피</li><li>골프장 카트·캐디 등(골프장에서 직접 내는 돈, 총예산에 미리 넣어 계산)</li><li>중형 승합 밴 기사 포함 3일 + 기사 식대</li><li>클락공항 픽업 무료 · 귀국 샌딩</li><li>마지막 날 밤 10시까지 숙소 이용</li></ul><b>불포함</b><ul class="pk-exc"><li>항공권(직접 예약 · 추천 편 안내해 드림)</li><li>캐디팁(손님 재량, 1라운드 ₱100~300)</li><li>기름값(실비, 쓴 만큼 주유)</li><li>톨비</li><li>식사·개인 경비</li></ul><b>일정</b><ol class="pk-days"><li>1일차 · 클락공항 밤 도착 → 기사님 픽업 → SH 풀빌라 체크인</li><li>2일차 · 미모사 18홀</li><li>3일차 · 더비스타 18홀</li><li>4일차 · 로얄센트럴 18홀 → 밤 10시까지 숙소 이용(새벽 도착·3박 이상 무료) → 공항 샌딩</li><li>5일차 · 새벽 출발 → 아침 한국 도착</li></ol></div></details><a class="button button-dark pk-ask" href="#consult" data-pk-ask="[상품 A] 4인 골프 3박5일 조식 포함 (SH 풀빌라) 조건으로 견적 부탁드려요. 날짜: , 인원: ">이 상품, 내 날짜로 견적 받기</a></div></article><article class="pk-card"><figure class="pk-photo"><img src="assets/villas/sh-12.jpg" alt="SH 풀빌라 2채 풀빌라" loading="lazy" decoding="async" width="1200" height="800"><span class="pk-code">상품 G</span></figure><div class="pk-body"><span class="pk-tag">10명+ 모임 · 전원 각방 · 조식</span><h3>10인 남자 골프 모임 3박5일 (SH 2채 각방)</h3><ul class="pk-facts"><li>3박 5일</li><li>골프 54홀</li><li>10명</li><li>솔라티 1대 + 중형 밴 1대</li></ul><div class="pk-price"><small>1인 총예산</small><strong>₱35,880</strong><span>· 약 79만원 (카트·캐디비 포함)</span></div><p class="pk-basis">1월 수요일 출발 기준 · 2채 동시 가능 여부는 날짜별 확인 · 카트·캐디비까지</p><details class="pk-more"><summary>포함 · 불포함 · 일정 보기</summary><div class="pk-inc"><p class="pk-blurb">SH 5룸 빌라 2채에 10명 모두 한 방씩, 매일 조식. 기사님 차 2대(솔라티+밴)로 골프백까지 넉넉하게 같이 움직여요. 12명도 OK(일부 2인 1실).</p><p class="pk-split">미리 결제 ₱30,530 + 골프장 현장 결제 ₱5,350<small>(카트·캐디 등)</small></p><p class="pk-split">캐디팁·기름값까지 넣으면 1인 ₱36,620~37,220</p><b>포함</b><ul><li>SH 5룸 빌라 2채 3박 (10명 모두 1인 1실)</li><li>매일 조식 (10명 모두)</li><li>골프 3라운드 그린피</li><li>골프장 카트·캐디 등(골프장에서 직접 내는 돈, 총예산에 미리 넣어 계산)</li><li>솔라티 대형 승합 1대 + 중형 승합 밴 1대 기사 포함 3일 + 기사 식대</li><li>클락공항 픽업(밴 무료 · 솔라티 편도) · 귀국 샌딩</li><li>마지막 날 밤 10시까지 숙소 이용</li></ul><b>불포함</b><ul class="pk-exc"><li>항공권(직접 예약 · 추천 편 안내해 드림)</li><li>캐디팁(손님 재량, 1라운드 ₱100~300)</li><li>기름값(실비, 쓴 만큼 주유)</li><li>톨비</li><li>식사·개인 경비</li></ul><b>일정</b><ol class="pk-days"><li>1일차 · 클락공항 밤 도착 → 기사님 솔라티+밴 픽업 → SH 풀빌라 2채 체크인</li><li>2일차 · 미모사 18홀</li><li>3일차 · 더비스타 18홀</li><li>4일차 · 로얄센트럴 18홀 → 밤 10시까지 숙소 이용(새벽 도착·3박 이상 무료) → 공항 샌딩</li><li>5일차 · 새벽 출발 → 아침 한국 도착</li></ol></div></details><a class="button button-dark pk-ask" href="#consult" data-pk-ask="[상품 G] 10인 남자 골프 모임 3박5일 (SH 2채 각방) 조건으로 견적 부탁드려요. 날짜: , 인원: ">이 상품, 내 날짜로 견적 받기</a></div></article><article class="pk-card"><figure class="pk-photo"><img src="assets/villas/sh-24.jpg" alt="SH 풀빌라 풀빌라" loading="lazy" decoding="async" width="1200" height="800"><span class="pk-code">상품 A′</span></figure><div class="pk-body"><span class="pk-tag">2명 · 부부·친구</span><h3>2인 골프 3박5일 조식 포함 (SH 투룸)</h3><ul class="pk-facts"><li>3박 5일</li><li>골프 54홀</li><li>2명</li><li>중형 승합 밴</li></ul><div class="pk-price"><small>1인 총예산</small><strong>₱42,350</strong></div><p class="pk-basis">1월 수요일 출발 기준 · 카트·캐디비까지</p><details class="pk-more"><summary>포함 · 불포함 · 일정 보기</summary><div class="pk-inc"><p class="pk-blurb">SH 투룸 유닛을 두 분이 한 방씩, 조식 포함. 한 방이면 원룸 유닛으로 더 싸게 맞춰 드려요.</p><p class="pk-split">미리 결제 ₱37,000 + 골프장 현장 결제 ₱5,350<small>(카트·캐디 등)</small></p><p class="pk-split">캐디팁·기름값까지 넣으면 1인 ₱43,750~44,350</p><b>포함</b><ul><li>SH 풀빌라 3박 (투룸 유닛, 1인 1실)</li><li>매일 조식 (2명 모두)</li><li>골프 3라운드 그린피</li><li>골프장 카트·캐디 등(골프장에서 직접 내는 돈, 총예산에 미리 넣어 계산)</li><li>중형 승합 밴 기사 포함 3일 + 기사 식대</li><li>클락공항 픽업 무료 · 귀국 샌딩</li><li>마지막 날 밤 10시까지 숙소 이용</li></ul><b>불포함</b><ul class="pk-exc"><li>항공권(직접 예약 · 추천 편 안내해 드림)</li><li>캐디팁(손님 재량, 1라운드 ₱100~300)</li><li>기름값(실비, 쓴 만큼 주유)</li><li>톨비</li><li>식사·개인 경비</li></ul><b>일정</b><ol class="pk-days"><li>1일차 · 클락공항 밤 도착 → 기사님 픽업 → SH 풀빌라 체크인</li><li>2일차 · 미모사 18홀</li><li>3일차 · 더비스타 18홀</li><li>4일차 · 로얄센트럴 18홀 → 밤 10시까지 숙소 이용(새벽 도착·3박 이상 무료) → 공항 샌딩</li><li>5일차 · 새벽 출발 → 아침 한국 도착</li></ol></div></details><a class="button button-dark pk-ask" href="#consult" data-pk-ask="[상품 A′] 2인 골프 3박5일 조식 포함 (SH 투룸) 조건으로 견적 부탁드려요. 날짜: , 인원: ">이 상품, 내 날짜로 견적 받기</a></div></article><article class="pk-card"><figure class="pk-photo"><img src="assets/villas/sh-21.jpg" alt="SH 풀빌라 풀빌라" loading="lazy" decoding="async" width="1200" height="800"><span class="pk-code">상품 S</span></figure><div class="pk-body"><span class="pk-tag">혼자 · 1인 라운딩 OK</span><h3>1인 골프 3박5일 조식 포함 (SH 원룸)</h3><ul class="pk-facts"><li>3박 5일</li><li>골프 54홀</li><li>1명</li><li>전용 차량(기사 포함)</li></ul><div class="pk-price"><small>1인 총예산</small><strong>₱55,600</strong></div><p class="pk-basis">1월 수요일 출발 기준 · 카트·캐디비까지</p><details class="pk-more"><summary>포함 · 불포함 · 일정 보기</summary><div class="pk-inc"><p class="pk-blurb">혼자 오셔도 OK. SH 원룸에 조식, 코리아CC는 혼자 치고 미모사는 다른 손님과 조인해요. 기사님 차가 공항·골프장 다 모셔요.</p><p class="pk-split">미리 결제 ₱47,300 + 골프장 현장 결제 ₱8,300<small>(카트·캐디 등)</small></p><p class="pk-split">캐디팁·기름값까지 넣으면 1인 ₱58,100~58,700</p><b>포함</b><ul><li>SH 풀빌라 원룸 유닛 3박 (더블 침대 2개 · 혼자 사용)</li><li>매일 조식</li><li>골프 3라운드 그린피 (미모사 조인 1 · 코리아CC 혼자 2)</li><li>골프장 카트·캐디 등(골프장에서 직접 내는 돈, 혼자라 카트 1대를 다 쓰는 기준으로 총예산에 넣어 계산)</li><li>중형 승합 밴 기사 포함 3일 + 기사 식대</li><li>클락공항 픽업 무료 · 귀국 샌딩</li><li>마지막 날 밤 10시까지 숙소 이용</li></ul><b>불포함</b><ul class="pk-exc"><li>항공권(직접 예약 · 추천 편 안내해 드림)</li><li>캐디팁(손님 재량, 1라운드 ₱100~300)</li><li>기름값(실비, 쓴 만큼 주유)</li><li>톨비</li><li>식사·개인 경비</li></ul><b>일정</b><ol class="pk-days"><li>1일차 · 클락공항 밤 도착 → 기사님 픽업 → SH 풀빌라 원룸 체크인</li><li>2일차 · 미모사 18홀 (다른 손님과 조인)</li><li>3일차 · 코리아CC 18홀 (혼자 라운딩 · 5:45 또는 13:30 이후 티오프)</li><li>4일차 · 코리아CC 18홀 (혼자 라운딩 · 5:45 또는 13:30 이후 티오프) → 밤 10시까지 숙소 이용(새벽 도착·3박 이상 무료) → 공항 샌딩</li><li>5일차 · 새벽 출발 → 아침 한국 도착</li></ol></div></details><a class="button button-dark pk-ask" href="#consult" data-pk-ask="[상품 S] 1인 골프 3박5일 조식 포함 (SH 원룸) 조건으로 견적 부탁드려요. 날짜: , 혼자 치기/조인: ">이 상품, 내 날짜로 견적 받기</a></div></article><article class="pk-card"><figure class="pk-photo"><img src="assets/villas/coco-08.jpg" alt="코코밸리 풀빌라" loading="lazy" decoding="async" width="1200" height="800"><span class="pk-code">상품 B</span></figure><div class="pk-body"><span class="pk-tag">8명 단체</span><h3>8인 단체 골프 3박5일 (코코밸리)</h3><ul class="pk-facts"><li>3박 5일</li><li>골프 54홀</li><li>8명</li><li>솔라티 대형 승합</li></ul><div class="pk-price"><small>1인 총예산</small><strong>₱32,388</strong><span>· 약 71만원 (카트·캐디비 포함)</span></div><p class="pk-basis">11월 수요일 출발 기준 · 카트·캐디비까지</p><details class="pk-more"><summary>포함 · 불포함 · 일정 보기</summary><div class="pk-inc"><p class="pk-blurb">8명이 코코밸리 5룸 한 채에. 솔라티 한 대로 다 같이 움직여요.</p><p class="pk-split">미리 결제 ₱27,038 + 골프장 현장 결제 ₱5,350<small>(카트·캐디 등)</small></p><p class="pk-split">캐디팁·기름값까지 넣으면 1인 ₱33,050~33,650</p><b>포함</b><ul><li>풀빌라 3박 (코코밸리 5룸 빌라 · 4룸 사용)</li><li>매일 조식</li><li>골프 3라운드 그린피</li><li>골프장 카트·캐디 등(골프장에서 직접 내는 돈, 총예산에 미리 넣어 계산)</li><li>솔라티 대형 승합 기사 포함 3일 + 기사 식대</li><li>클락공항 픽업·샌딩</li><li>마지막 날 밤 10시까지 숙소 이용</li></ul><b>불포함</b><ul class="pk-exc"><li>항공권(직접 예약 · 추천 편 안내해 드림)</li><li>캐디팁(손님 재량, 1라운드 ₱100~300)</li><li>기름값(실비, 쓴 만큼 주유)</li><li>톨비</li><li>식사·개인 경비</li></ul><b>일정</b><ol class="pk-days"><li>1일차 · 클락공항 밤 도착 → 기사님 픽업 → 코코밸리 체크인</li><li>2일차 · 미모사 18홀</li><li>3일차 · 썬밸리 디하이츠 18홀</li><li>4일차 · 로얄센트럴 18홀 → 밤 10시까지 숙소 이용(새벽 도착·3박 이상 무료) → 공항 샌딩</li><li>5일차 · 새벽 출발 → 아침 한국 도착</li></ol></div></details><a class="button button-dark pk-ask" href="#consult" data-pk-ask="[상품 B] 상품B 8인 단체 골프 3박5일 (코코밸리) 조건으로 견적 부탁드려요. 날짜: , 인원: ">이 상품, 내 날짜로 견적 받기</a></div></article><article class="pk-card"><figure class="pk-photo"><img src="assets/villas/xi-01.jpg" alt="자이(XI) 풀빌라 풀빌라" loading="lazy" decoding="async" width="1200" height="800"><span class="pk-code">상품 C</span></figure><div class="pk-body"><span class="pk-tag">4박 6일 · 72홀</span><h3>6인 골프 4박6일 조식 포함 (자이)</h3><ul class="pk-facts"><li>4박 6일</li><li>골프 72홀</li><li>6명</li><li>중형 승합 밴</li></ul><div class="pk-price"><small>1인 총예산</small><strong>₱39,567</strong><span>· 약 87만원 (카트·캐디비 포함)</span></div><p class="pk-basis">11월 화요일 출발 기준 · 카트·캐디비까지</p><details class="pk-more"><summary>포함 · 불포함 · 일정 보기</summary><div class="pk-inc"><p class="pk-blurb">자이 풀빌라 조식 포함 4박, 골프 4번. 뉴아시아·프라데라까지.</p><p class="pk-split">미리 결제 ₱32,667 + 골프장 현장 결제 ₱6,900<small>(카트·캐디 등)</small></p><p class="pk-split">캐디팁·기름값까지 넣으면 1인 ₱40,533~41,333</p><b>포함</b><ul><li>풀빌라 4박 (자이(XI) 풀빌라 5룸 빌라 · 3룸 사용)</li><li>매일 조식</li><li>골프 4라운드 그린피</li><li>골프장 카트·캐디 등(골프장에서 직접 내는 돈, 총예산에 미리 넣어 계산)</li><li>중형 승합 밴 기사 포함 4일 + 기사 식대</li><li>클락공항 픽업 무료 · 귀국 샌딩</li><li>마지막 날 밤 10시까지 숙소 이용</li></ul><b>불포함</b><ul class="pk-exc"><li>항공권(직접 예약 · 추천 편 안내해 드림)</li><li>캐디팁(손님 재량, 1라운드 ₱100~300)</li><li>기름값(실비, 쓴 만큼 주유)</li><li>톨비</li><li>식사·개인 경비</li></ul><b>일정</b><ol class="pk-days"><li>1일차 · 클락공항 밤 도착 → 기사님 픽업 → 자이(XI) 풀빌라 체크인</li><li>2일차 · 뉴아시아 18홀</li><li>3일차 · 미모사 18홀</li><li>4일차 · 더비스타 18홀</li><li>5일차 · 프라데라 18홀 → 밤 10시까지 숙소 이용(새벽 도착·3박 이상 무료) → 공항 샌딩</li><li>6일차 · 새벽 출발 → 아침 한국 도착</li></ol></div></details><a class="button button-dark pk-ask" href="#consult" data-pk-ask="[상품 C] 상품C 6인 골프 4박6일 조식 포함 (자이) 조건으로 견적 부탁드려요. 날짜: , 인원: ">이 상품, 내 날짜로 견적 받기</a></div></article></div><details class="pk-table-wrap pk-fold"><summary><h3>인원·일정별 1인 요금</h3><span class="pk-fold-cue">표 보기</span></summary><p class="pk-table-note">SH 풀빌라(조식 포함) · 미모사 · 더비스타 · 로얄센트럴 (4박은 썬밸리 추가) · 중형 승합 밴 · 1/13(수) 출발</p><div class="pk-scroll"><table class="pk-table"><thead><tr><th scope="col">인원</th><th scope="col">3박 5일<small>골프 3번</small></th><th scope="col">4박 6일<small>골프 4번</small></th></tr></thead><tbody><tr><th scope="row">2명<small>투룸 유닛 · 1인 1실</small></th><td><b>₱42,350</b><small>현장 결제 ₱5,350 포함</small></td><td><b>₱57,250</b><small>현장 결제 ₱6,950 포함</small></td></tr><tr><th scope="row">4명<small>5룸 빌라 4룸 사용 · 1인 1실</small></th><td><b>₱36,250</b><small>현장 결제 ₱5,350 포함</small></td><td><b>₱49,200</b><small>현장 결제 ₱6,950 포함</small></td></tr><tr><th scope="row">5명<small>5룸 빌라 5룸 사용 · 1인 1실</small></th><td><b>₱34,730</b><small>현장 결제 ₱5,350 포함</small></td><td><b>₱47,190</b><small>현장 결제 ₱6,950 포함</small></td></tr></tbody></table></div><p class="pk-table-note">카드·표 금액 = 적힌 출발 요일 기준 1인 총예산(숙소·그린피·차량·귀국 샌딩은 미리 결제, 클락공항 도착 픽업은 무료, 골프장 카트·캐디 등은 현장 결제). 항공권·캐디팁·기름값(실비)은 빠져 있어요(항공권은 직접 예약, 추천 편은 안내해 드려요). 대표 숙소는 조식 포함 SH 풀빌라(원룸·투룸·4룸·5룸). 카톡 견적은 원화 총액으로 안내해 드려요. 혼자 오시면 상품 S(SH 원룸), 8명 이상은 상품 B처럼 큰 풀빌라로 따로 계산해 드려요. 방 배정과 최대 인원은 상담 때 확인합니다.</p></details><details class="pk-steps pk-fold"><summary><h3>예약은 이렇게 진행돼요</h3><span class="pk-fold-cue">5단계 보기</span></summary><ol><li><span class="pk-step-no">1</span><b>카톡으로 날짜·인원</b><small>골프 횟수만 같이 보내 주세요.</small></li><li><span class="pk-step-no">2</span><b>1인 총액 견적</b><small>숙소·골프·차량·현장비를 나눠 적어 드려요.</small></li><li><span class="pk-step-no">3</span><b>빈 방·티타임 잡고 예약</b><small>날짜별로 확인한 뒤 확정해요.</small></li><li><span class="pk-step-no">4</span><b>확정서 받기</b><small>숙소·골프·픽업 시간을 카톡으로 드려요.</small></li><li><span class="pk-step-no">5</span><b>클락공항 도착</b><small>새벽 도착도 기사님이 기다려요.</small></li></ol></details></div></section>
+ <section id="packages" class="pk-section" aria-labelledby="packages-title"><div class="section"><div class="section-top"><div><p class="eyebrow">대표 상품</p><h2 id="packages-title">혼자부터 10명 모임까지, 클락 골프 패키지 6가지</h2></div><p class="section-description">골프장 현장비(카트·캐디)까지 넣은 <b>1인 총액</b>이에요. 날짜를 주시면 그 날짜로 다시 계산해 드려요.</p></div><div class="pk-tiles" role="list" aria-label="누구랑 오세요?"><a role="listitem" class="pk-tile" href="#packages" data-pk-go="S" data-place="pk-tile-S"><img src="assets/villas/thumb/sh-21.jpg" alt="" loading="lazy" decoding="async" width="360" height="270"><b>혼자</b><small>1인 조인 OK</small></a><a role="listitem" class="pk-tile" href="#packages" data-pk-go="A" data-place="pk-tile-A"><img src="assets/villas/thumb/sh-24.jpg" alt="" loading="lazy" decoding="async" width="360" height="270"><b>2~4명</b><small>부부·친구·한 팀</small></a><a role="listitem" class="pk-tile" href="#packages" data-pk-go="G" data-place="pk-tile-G"><img src="assets/villas/thumb/sh-12.jpg" alt="" loading="lazy" decoding="async" width="360" height="270"><b>8~10명+ 단체</b><small>전원 각방</small></a><a role="listitem" class="pk-tile" href="#packages" data-pk-go="C" data-place="pk-tile-C"><img src="assets/villas/thumb/xi-01.jpg" alt="" loading="lazy" decoding="async" width="360" height="270"><b>4박 6일</b><small>골프 4번</small></a><a role="listitem" class="pk-tile" href="#villas" data-place="pk-tile-villas"><img src="assets/villas/thumb/coco-08.jpg" alt="" loading="lazy" decoding="async" width="360" height="270"><b>풀빌라만</b><small>사진·요금 그대로</small></a></div><div class="pk-grid"><article class="pk-card" data-code="A"><figure class="pk-photo"><img src="assets/villas/sh-cover.jpg" alt="SH 풀빌라 풀빌라" loading="lazy" decoding="async" width="1200" height="800"><span class="pk-code">상품 A</span></figure><div class="pk-body"><span class="pk-tag">4명 · 1인 1실 · 조식</span><h3>4인 골프 3박5일 조식 포함 (SH 풀빌라)</h3><ul class="pk-facts"><li>3박 5일</li><li>골프 54홀</li><li>4명</li><li>중형 승합 밴</li></ul><div class="pk-price"><small>1인 총예산</small><strong>₱36,250</strong><span>· 약 80만원 (카트·캐디비 포함)</span></div><p class="pk-basis">1월 수요일 출발 기준 · 카트·캐디비까지</p><details class="pk-more"><summary>포함 · 불포함 · 일정 보기</summary><div class="pk-inc"><p class="pk-blurb">SH 5룸 빌라에서 4명이 한 방씩, 매일 아침 조식까지. 미모사·더비스타·로얄센트럴 3번.</p><p class="pk-split">미리 결제 ₱30,900 + 골프장 현장 결제 ₱5,350<small>(카트·캐디 등)</small></p><p class="pk-split">캐디팁·기름값까지 넣으면 1인 ₱37,100~37,700</p><b>포함</b><ul><li>SH 풀빌라 3박 (5룸 빌라 중 4룸 사용, 1인 1실)</li><li>매일 조식 (4명 모두)</li><li>골프 3라운드 그린피</li><li>골프장 카트·캐디 등(골프장에서 직접 내는 돈, 총예산에 미리 넣어 계산)</li><li>중형 승합 밴 기사 포함 3일 + 기사 식대</li><li>클락공항 픽업 무료 · 귀국 샌딩</li><li>마지막 날 밤 10시까지 숙소 이용</li></ul><b>불포함</b><ul class="pk-exc"><li>항공권(직접 예약 · 추천 편 안내해 드림)</li><li>캐디팁(손님 재량, 1라운드 ₱100~300)</li><li>기름값(실비, 쓴 만큼 주유)</li><li>톨비</li><li>식사·개인 경비</li></ul><b>일정</b><ol class="pk-days"><li>1일차 · 클락공항 밤 도착 → 기사님 픽업 → SH 풀빌라 체크인</li><li>2일차 · 미모사 18홀</li><li>3일차 · 더비스타 18홀</li><li>4일차 · 로얄센트럴 18홀 → 밤 10시까지 숙소 이용(새벽 도착·3박 이상 무료) → 공항 샌딩</li><li>5일차 · 새벽 출발 → 아침 한국 도착</li></ol></div></details><a class="button button-dark pk-ask" href="#consult" data-pk-ask="[상품 A] 4인 골프 3박5일 조식 포함 (SH 풀빌라) 조건으로 견적 부탁드려요. 날짜: , 인원: ">이 상품, 내 날짜로 견적 받기</a></div></article><article class="pk-card" data-code="G"><figure class="pk-photo"><img src="assets/villas/sh-12.jpg" alt="SH 풀빌라 2채 풀빌라" loading="lazy" decoding="async" width="1200" height="800"><span class="pk-code">상품 G</span></figure><div class="pk-body"><span class="pk-tag">10명+ 모임 · 전원 각방 · 조식</span><h3>10인 남자 골프 모임 3박5일 (SH 2채 각방)</h3><ul class="pk-facts"><li>3박 5일</li><li>골프 54홀</li><li>10명</li><li>솔라티 1대 + 중형 밴 1대</li></ul><div class="pk-price"><small>1인 총예산</small><strong>₱35,880</strong><span>· 약 79만원 (카트·캐디비 포함)</span></div><p class="pk-basis">1월 수요일 출발 기준 · 2채 동시 가능 여부는 날짜별 확인 · 카트·캐디비까지</p><details class="pk-more"><summary>포함 · 불포함 · 일정 보기</summary><div class="pk-inc"><p class="pk-blurb">SH 5룸 빌라 2채에 10명 모두 한 방씩, 매일 조식. 기사님 차 2대(솔라티+밴)로 골프백까지 넉넉하게 같이 움직여요. 12명도 OK(일부 2인 1실).</p><p class="pk-split">미리 결제 ₱30,530 + 골프장 현장 결제 ₱5,350<small>(카트·캐디 등)</small></p><p class="pk-split">캐디팁·기름값까지 넣으면 1인 ₱36,620~37,220</p><b>포함</b><ul><li>SH 5룸 빌라 2채 3박 (10명 모두 1인 1실)</li><li>매일 조식 (10명 모두)</li><li>골프 3라운드 그린피</li><li>골프장 카트·캐디 등(골프장에서 직접 내는 돈, 총예산에 미리 넣어 계산)</li><li>솔라티 대형 승합 1대 + 중형 승합 밴 1대 기사 포함 3일 + 기사 식대</li><li>클락공항 픽업(밴 무료 · 솔라티 편도) · 귀국 샌딩</li><li>마지막 날 밤 10시까지 숙소 이용</li></ul><b>불포함</b><ul class="pk-exc"><li>항공권(직접 예약 · 추천 편 안내해 드림)</li><li>캐디팁(손님 재량, 1라운드 ₱100~300)</li><li>기름값(실비, 쓴 만큼 주유)</li><li>톨비</li><li>식사·개인 경비</li></ul><b>일정</b><ol class="pk-days"><li>1일차 · 클락공항 밤 도착 → 기사님 솔라티+밴 픽업 → SH 풀빌라 2채 체크인</li><li>2일차 · 미모사 18홀</li><li>3일차 · 더비스타 18홀</li><li>4일차 · 로얄센트럴 18홀 → 밤 10시까지 숙소 이용(새벽 도착·3박 이상 무료) → 공항 샌딩</li><li>5일차 · 새벽 출발 → 아침 한국 도착</li></ol></div></details><a class="button button-dark pk-ask" href="#consult" data-pk-ask="[상품 G] 10인 남자 골프 모임 3박5일 (SH 2채 각방) 조건으로 견적 부탁드려요. 날짜: , 인원: ">이 상품, 내 날짜로 견적 받기</a></div></article><article class="pk-card" data-code="A′"><figure class="pk-photo"><img src="assets/villas/sh-24.jpg" alt="SH 풀빌라 풀빌라" loading="lazy" decoding="async" width="1200" height="800"><span class="pk-code">상품 A′</span></figure><div class="pk-body"><span class="pk-tag">2명 · 부부·친구</span><h3>2인 골프 3박5일 조식 포함 (SH 투룸)</h3><ul class="pk-facts"><li>3박 5일</li><li>골프 54홀</li><li>2명</li><li>중형 승합 밴</li></ul><div class="pk-price"><small>1인 총예산</small><strong>₱42,350</strong></div><p class="pk-basis">1월 수요일 출발 기준 · 카트·캐디비까지</p><details class="pk-more"><summary>포함 · 불포함 · 일정 보기</summary><div class="pk-inc"><p class="pk-blurb">SH 투룸 유닛을 두 분이 한 방씩, 조식 포함. 한 방이면 원룸 유닛으로 더 싸게 맞춰 드려요.</p><p class="pk-split">미리 결제 ₱37,000 + 골프장 현장 결제 ₱5,350<small>(카트·캐디 등)</small></p><p class="pk-split">캐디팁·기름값까지 넣으면 1인 ₱43,750~44,350</p><b>포함</b><ul><li>SH 풀빌라 3박 (투룸 유닛, 1인 1실)</li><li>매일 조식 (2명 모두)</li><li>골프 3라운드 그린피</li><li>골프장 카트·캐디 등(골프장에서 직접 내는 돈, 총예산에 미리 넣어 계산)</li><li>중형 승합 밴 기사 포함 3일 + 기사 식대</li><li>클락공항 픽업 무료 · 귀국 샌딩</li><li>마지막 날 밤 10시까지 숙소 이용</li></ul><b>불포함</b><ul class="pk-exc"><li>항공권(직접 예약 · 추천 편 안내해 드림)</li><li>캐디팁(손님 재량, 1라운드 ₱100~300)</li><li>기름값(실비, 쓴 만큼 주유)</li><li>톨비</li><li>식사·개인 경비</li></ul><b>일정</b><ol class="pk-days"><li>1일차 · 클락공항 밤 도착 → 기사님 픽업 → SH 풀빌라 체크인</li><li>2일차 · 미모사 18홀</li><li>3일차 · 더비스타 18홀</li><li>4일차 · 로얄센트럴 18홀 → 밤 10시까지 숙소 이용(새벽 도착·3박 이상 무료) → 공항 샌딩</li><li>5일차 · 새벽 출발 → 아침 한국 도착</li></ol></div></details><a class="button button-dark pk-ask" href="#consult" data-pk-ask="[상품 A′] 2인 골프 3박5일 조식 포함 (SH 투룸) 조건으로 견적 부탁드려요. 날짜: , 인원: ">이 상품, 내 날짜로 견적 받기</a></div></article><article class="pk-card" data-code="S"><figure class="pk-photo"><img src="assets/villas/sh-21.jpg" alt="SH 풀빌라 풀빌라" loading="lazy" decoding="async" width="1200" height="800"><span class="pk-code">상품 S</span></figure><div class="pk-body"><span class="pk-tag">혼자 · 1인 라운딩 OK</span><h3>1인 골프 3박5일 조식 포함 (SH 원룸)</h3><ul class="pk-facts"><li>3박 5일</li><li>골프 54홀</li><li>1명</li><li>전용 차량(기사 포함)</li></ul><div class="pk-price"><small>1인 총예산</small><strong>₱55,600</strong></div><p class="pk-basis">1월 수요일 출발 기준 · 카트·캐디비까지</p><details class="pk-more"><summary>포함 · 불포함 · 일정 보기</summary><div class="pk-inc"><p class="pk-blurb">혼자 오셔도 OK. SH 원룸에 조식, 코리아CC는 혼자 치고 미모사는 다른 손님과 조인해요. 기사님 차가 공항·골프장 다 모셔요.</p><p class="pk-split">미리 결제 ₱47,300 + 골프장 현장 결제 ₱8,300<small>(카트·캐디 등)</small></p><p class="pk-split">캐디팁·기름값까지 넣으면 1인 ₱58,100~58,700</p><b>포함</b><ul><li>SH 풀빌라 원룸 유닛 3박 (더블 침대 2개 · 혼자 사용)</li><li>매일 조식</li><li>골프 3라운드 그린피 (미모사 조인 1 · 코리아CC 혼자 2)</li><li>골프장 카트·캐디 등(골프장에서 직접 내는 돈, 혼자라 카트 1대를 다 쓰는 기준으로 총예산에 넣어 계산)</li><li>중형 승합 밴 기사 포함 3일 + 기사 식대</li><li>클락공항 픽업 무료 · 귀국 샌딩</li><li>마지막 날 밤 10시까지 숙소 이용</li></ul><b>불포함</b><ul class="pk-exc"><li>항공권(직접 예약 · 추천 편 안내해 드림)</li><li>캐디팁(손님 재량, 1라운드 ₱100~300)</li><li>기름값(실비, 쓴 만큼 주유)</li><li>톨비</li><li>식사·개인 경비</li></ul><b>일정</b><ol class="pk-days"><li>1일차 · 클락공항 밤 도착 → 기사님 픽업 → SH 풀빌라 원룸 체크인</li><li>2일차 · 미모사 18홀 (다른 손님과 조인)</li><li>3일차 · 코리아CC 18홀 (혼자 라운딩 · 5:45 또는 13:30 이후 티오프)</li><li>4일차 · 코리아CC 18홀 (혼자 라운딩 · 5:45 또는 13:30 이후 티오프) → 밤 10시까지 숙소 이용(새벽 도착·3박 이상 무료) → 공항 샌딩</li><li>5일차 · 새벽 출발 → 아침 한국 도착</li></ol></div></details><a class="button button-dark pk-ask" href="#consult" data-pk-ask="[상품 S] 1인 골프 3박5일 조식 포함 (SH 원룸) 조건으로 견적 부탁드려요. 날짜: , 혼자 치기/조인: ">이 상품, 내 날짜로 견적 받기</a></div></article><article class="pk-card" data-code="B"><figure class="pk-photo"><img src="assets/villas/coco-08.jpg" alt="코코밸리 풀빌라" loading="lazy" decoding="async" width="1200" height="800"><span class="pk-code">상품 B</span></figure><div class="pk-body"><span class="pk-tag">8명 단체</span><h3>8인 단체 골프 3박5일 (코코밸리)</h3><ul class="pk-facts"><li>3박 5일</li><li>골프 54홀</li><li>8명</li><li>솔라티 대형 승합</li></ul><div class="pk-price"><small>1인 총예산</small><strong>₱32,388</strong><span>· 약 71만원 (카트·캐디비 포함)</span></div><p class="pk-basis">11월 수요일 출발 기준 · 카트·캐디비까지</p><details class="pk-more"><summary>포함 · 불포함 · 일정 보기</summary><div class="pk-inc"><p class="pk-blurb">8명이 코코밸리 5룸 한 채에. 솔라티 한 대로 다 같이 움직여요.</p><p class="pk-split">미리 결제 ₱27,038 + 골프장 현장 결제 ₱5,350<small>(카트·캐디 등)</small></p><p class="pk-split">캐디팁·기름값까지 넣으면 1인 ₱33,050~33,650</p><b>포함</b><ul><li>풀빌라 3박 (코코밸리 5룸 빌라 · 4룸 사용)</li><li>매일 조식</li><li>골프 3라운드 그린피</li><li>골프장 카트·캐디 등(골프장에서 직접 내는 돈, 총예산에 미리 넣어 계산)</li><li>솔라티 대형 승합 기사 포함 3일 + 기사 식대</li><li>클락공항 픽업·샌딩</li><li>마지막 날 밤 10시까지 숙소 이용</li></ul><b>불포함</b><ul class="pk-exc"><li>항공권(직접 예약 · 추천 편 안내해 드림)</li><li>캐디팁(손님 재량, 1라운드 ₱100~300)</li><li>기름값(실비, 쓴 만큼 주유)</li><li>톨비</li><li>식사·개인 경비</li></ul><b>일정</b><ol class="pk-days"><li>1일차 · 클락공항 밤 도착 → 기사님 픽업 → 코코밸리 체크인</li><li>2일차 · 미모사 18홀</li><li>3일차 · 썬밸리 디하이츠 18홀</li><li>4일차 · 로얄센트럴 18홀 → 밤 10시까지 숙소 이용(새벽 도착·3박 이상 무료) → 공항 샌딩</li><li>5일차 · 새벽 출발 → 아침 한국 도착</li></ol></div></details><a class="button button-dark pk-ask" href="#consult" data-pk-ask="[상품 B] 상품B 8인 단체 골프 3박5일 (코코밸리) 조건으로 견적 부탁드려요. 날짜: , 인원: ">이 상품, 내 날짜로 견적 받기</a></div></article><article class="pk-card" data-code="C"><figure class="pk-photo"><img src="assets/villas/xi-01.jpg" alt="자이(XI) 풀빌라 풀빌라" loading="lazy" decoding="async" width="1200" height="800"><span class="pk-code">상품 C</span></figure><div class="pk-body"><span class="pk-tag">4박 6일 · 72홀</span><h3>6인 골프 4박6일 조식 포함 (자이)</h3><ul class="pk-facts"><li>4박 6일</li><li>골프 72홀</li><li>6명</li><li>중형 승합 밴</li></ul><div class="pk-price"><small>1인 총예산</small><strong>₱39,567</strong><span>· 약 87만원 (카트·캐디비 포함)</span></div><p class="pk-basis">11월 화요일 출발 기준 · 카트·캐디비까지</p><details class="pk-more"><summary>포함 · 불포함 · 일정 보기</summary><div class="pk-inc"><p class="pk-blurb">자이 풀빌라 조식 포함 4박, 골프 4번. 뉴아시아·프라데라까지.</p><p class="pk-split">미리 결제 ₱32,667 + 골프장 현장 결제 ₱6,900<small>(카트·캐디 등)</small></p><p class="pk-split">캐디팁·기름값까지 넣으면 1인 ₱40,533~41,333</p><b>포함</b><ul><li>풀빌라 4박 (자이(XI) 풀빌라 5룸 빌라 · 3룸 사용)</li><li>매일 조식</li><li>골프 4라운드 그린피</li><li>골프장 카트·캐디 등(골프장에서 직접 내는 돈, 총예산에 미리 넣어 계산)</li><li>중형 승합 밴 기사 포함 4일 + 기사 식대</li><li>클락공항 픽업 무료 · 귀국 샌딩</li><li>마지막 날 밤 10시까지 숙소 이용</li></ul><b>불포함</b><ul class="pk-exc"><li>항공권(직접 예약 · 추천 편 안내해 드림)</li><li>캐디팁(손님 재량, 1라운드 ₱100~300)</li><li>기름값(실비, 쓴 만큼 주유)</li><li>톨비</li><li>식사·개인 경비</li></ul><b>일정</b><ol class="pk-days"><li>1일차 · 클락공항 밤 도착 → 기사님 픽업 → 자이(XI) 풀빌라 체크인</li><li>2일차 · 뉴아시아 18홀</li><li>3일차 · 미모사 18홀</li><li>4일차 · 더비스타 18홀</li><li>5일차 · 프라데라 18홀 → 밤 10시까지 숙소 이용(새벽 도착·3박 이상 무료) → 공항 샌딩</li><li>6일차 · 새벽 출발 → 아침 한국 도착</li></ol></div></details><a class="button button-dark pk-ask" href="#consult" data-pk-ask="[상품 C] 상품C 6인 골프 4박6일 조식 포함 (자이) 조건으로 견적 부탁드려요. 날짜: , 인원: ">이 상품, 내 날짜로 견적 받기</a></div></article></div><details class="pk-table-wrap pk-fold"><summary><h3>인원·일정별 1인 요금</h3><span class="pk-fold-cue">표 보기</span></summary><p class="pk-table-note">SH 풀빌라(조식 포함) · 미모사 · 더비스타 · 로얄센트럴 (4박은 썬밸리 추가) · 중형 승합 밴 · 1/13(수) 출발</p><div class="pk-scroll"><table class="pk-table"><thead><tr><th scope="col">인원</th><th scope="col">3박 5일<small>골프 3번</small></th><th scope="col">4박 6일<small>골프 4번</small></th></tr></thead><tbody><tr><th scope="row">2명<small>투룸 유닛 · 1인 1실</small></th><td><b>₱42,350</b><small>현장 결제 ₱5,350 포함</small></td><td><b>₱57,250</b><small>현장 결제 ₱6,950 포함</small></td></tr><tr><th scope="row">4명<small>5룸 빌라 4룸 사용 · 1인 1실</small></th><td><b>₱36,250</b><small>현장 결제 ₱5,350 포함</small></td><td><b>₱49,200</b><small>현장 결제 ₱6,950 포함</small></td></tr><tr><th scope="row">5명<small>5룸 빌라 5룸 사용 · 1인 1실</small></th><td><b>₱34,730</b><small>현장 결제 ₱5,350 포함</small></td><td><b>₱47,190</b><small>현장 결제 ₱6,950 포함</small></td></tr></tbody></table></div><p class="pk-table-note">카드·표 금액 = 적힌 출발 요일 기준 1인 총예산(숙소·그린피·차량·귀국 샌딩은 미리 결제, 클락공항 도착 픽업은 무료, 골프장 카트·캐디 등은 현장 결제). 항공권·캐디팁·기름값(실비)은 빠져 있어요(항공권은 직접 예약, 추천 편은 안내해 드려요). 대표 숙소는 조식 포함 SH 풀빌라(원룸·투룸·4룸·5룸). 카톡 견적은 원화 총액으로 안내해 드려요. 혼자 오시면 상품 S(SH 원룸), 8명 이상은 상품 B처럼 큰 풀빌라로 따로 계산해 드려요. 방 배정과 최대 인원은 상담 때 확인합니다.</p></details><details class="pk-steps pk-fold"><summary><h3>예약은 이렇게 진행돼요</h3><span class="pk-fold-cue">5단계 보기</span></summary><ol><li><span class="pk-step-no">1</span><b>카톡으로 날짜·인원</b><small>골프 횟수만 같이 보내 주세요.</small></li><li><span class="pk-step-no">2</span><b>1인 총액 견적</b><small>숙소·골프·차량·현장비를 나눠 적어 드려요.</small></li><li><span class="pk-step-no">3</span><b>빈 방·티타임 잡고 예약</b><small>날짜별로 확인한 뒤 확정해요.</small></li><li><span class="pk-step-no">4</span><b>확정서 받기</b><small>숙소·골프·픽업 시간을 카톡으로 드려요.</small></li><li><span class="pk-step-no">5</span><b>클락공항 도착</b><small>새벽 도착도 기사님이 기다려요.</small></li></ol></details></div></section>
  <section id="services" class="section discovery-section" aria-labelledby="discovery-title">
  <div class="section-top"><div><p class="eyebrow">골프장 · 풀빌라 · 차량</p><h2 id="discovery-title">골프장 9곳·풀빌라 8곳<br>요금 그대로 공개</h2></div><p class="section-description">마음에 드는 걸 누르면 아래 문의에 같이 담겨요.</p></div>
  <div class="discovery-tabs" role="tablist" aria-label="여행 서비스 둘러보기"><button type="button" id="tab-golf" role="tab" aria-selected="true" aria-controls="discovery-golf" tabindex="0" data-discovery-tab="golf">골프장</button><button type="button" id="tab-villas" role="tab" aria-selected="false" aria-controls="discovery-villas" tabindex="-1" data-discovery-tab="villas">풀빌라 <span>08</span></button><button type="button" id="tab-transfer" role="tab" aria-selected="false" aria-controls="discovery-transfer" tabindex="-1" data-discovery-tab="transfer">차량·공항</button><button type="button" id="tab-activity" role="tab" aria-selected="false" aria-controls="discovery-activity" tabindex="-1" data-discovery-tab="activity">액티비티</button></div>
@@ -1137,7 +1246,7 @@ if(location.hash&&!/^#(plan|inquiry|guide)=/.test(location.hash))history.replace
  <section id="consult" class="consult-section" aria-labelledby="consult-title"><div class="section consult-inner">
  <div class="consult-head"><p class="eyebrow">카카오톡 상담</p><h2 id="consult-title">날짜와 인원만<br>보내 주세요.</h2><p class="consult-lead">필요한 것만 누르고 카톡에서 <b>전송</b>만 누르면 끝.<br>견적만 받아도 OK예요.</p>
   <p class="perk"><b>공항 픽업·샌딩</b> 클락공항 편도 ₱1,000 · 승합 밴 1대<small>숙소+골프 같이 예약하면 도착 픽업 무료 · 솔라티 편도 ₱2,500</small></p>
-  <ul class="consult-promise"><li><b>1</b>필요한 것 선택</li><li><b>2</b>날짜·인원 입력</li><li><b>3</b>카카오톡 상담 시작</li></ul>
+  <ul class="consult-promise"><li><b>1</b>인원</li><li><b>2</b>날짜</li><li><b>3</b>골프·필요한 것</li><li><b>4</b>카톡으로 받기</li></ul>
  </div>
  <form id="consult-form" class="consult-card" novalidate autocomplete="on">
   <fieldset class="c-step"><legend><span class="c-num">1</span>무엇이 필요하세요? <small>여러 개 선택 가능</small></legend>
@@ -3436,6 +3545,240 @@ function renderResult(r, {kakaoUrl, place = 'quick-quote', form = true}) {
     }  // 골프 횟수는 이제 상담 폼 골프 칸에 들어가므로 요청 사항에 '골프 N번'을 따로 적지 않음 (12/11)
     document.getElementById('consult')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+})();
+
+// 2026-12-27 레퍼런스 3차 (Evan "우리쪽에 대입해서 고고") — 인수인계 ~/claude-test/레퍼런스/인수인계_2026-12-27_레퍼런스3_우리쪽적용.md
+// ① 작아지는 첫 화면(Shrinking Hero, 폰) ② 상품 타일·'단체' 아이콘 → 그 카드가 가운데로 ③ 패키지 누르면 아래 창(바텀 시트)
+// ④ 상담 폼 한 화면에 한 질문(인원 → 날짜 → 골프·필요한 것 → 카톡) + 진행 막대 + 두 번 눌러도 한 번만
+// 가볍게: 라이브러리·그림 추가 없음. 실패해도 원래 화면(접기·전체 폼)이 그대로 남도록 각 칸을 try로 감쌈. 되돌리기 = build.mjs에서 renew2.* 빼기
+(() => {
+  'use strict';
+  if (typeof document === 'undefined' || typeof document.querySelector !== 'function' || typeof window.matchMedia !== 'function') return;
+  const $ = id => document.getElementById(id);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const kakaoUrl = (() => { try { return normalizeSiteConfig(SITE_CONFIG_RAW).kakaoUrl || ''; } catch { return ''; } })();
+  const KSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.4.1 5.5 0 10-3.5 10-7.8S17.5 3 12 3Z"/></svg>';
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ① 작아지는 첫 화면: 폰에서 사진이 화면 가득(풀블리드) → 스크롤하면 둥근 카드로 작아짐. 레이아웃은 그대로(transform만) → 화면 밀림 0
+  try {
+    const shot = document.querySelector('.cs-hero .cs-shot');
+    if (shot && !reduce && window.matchMedia('(max-width:700px)').matches) {
+      shot.classList.add('rn-shrink');
+      let raf = 0;
+      const paint = () => {
+        raf = 0;
+        const top = shot.getBoundingClientRect().top, start = window.innerHeight * 0.72;
+        shot.style.setProperty('--p', Math.min(1, Math.max(0, (start - top) / start)).toFixed(3));
+      };
+      window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+      window.addEventListener('resize', paint);
+      paint();
+    }
+  } catch { /* 효과는 덤 */ }
+
+  // ② 상품 타일 / '단체' 아이콘 → 대표 상품의 그 카드로, 폰에선 가운데로 오며 나머지는 흐리게(renew.css is-on)
+  const swipeOn = grid => grid && grid.scrollWidth > grid.clientWidth + 4 && /(auto|scroll)/.test(getComputedStyle(grid).overflowX);
+  const center = (card, smooth = true) => {
+    const grid = card.parentElement;
+    if (!swipeOn(grid)) return false;
+    grid.scrollTo({ left: card.offsetLeft - grid.offsetLeft - (grid.clientWidth - card.offsetWidth) / 2, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    return true;
+  };
+  try {
+    document.addEventListener('click', event => {
+      const go = event.target.closest && event.target.closest('[data-pk-go]');
+      if (!go) return;
+      const card = document.querySelector(`.pk-card[data-code="${CSS.escape(go.dataset.pkGo)}"]`);
+      if (!card) return; // 카드가 없으면 원래 링크(#packages)대로
+      event.preventDefault();
+      document.querySelectorAll('.pk-tile[aria-current]').forEach(t => t.removeAttribute('aria-current'));
+      document.querySelectorAll(`.pk-tile[data-pk-go="${CSS.escape(go.dataset.pkGo)}"]`).forEach(t => t.setAttribute('aria-current', 'true'));
+      const grid = card.parentElement;
+      (swipeOn(grid) ? grid : card).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      center(card);
+      card.classList.remove('rn-picked'); void card.offsetWidth; card.classList.add('rn-picked');
+      setTimeout(() => card.classList.remove('rn-picked'), 1600);
+    });
+  } catch { /* 링크는 그대로 #packages 로 감 */ }
+
+  // ③ 패키지 아래 창(바텀 시트): 카드·'포함·불포함·일정 보기'를 누르면 새 페이지 없이 아래에서 올라옴. 쓸어내리기·바깥·Esc·뒤로 가기로 닫힘
+  try {
+    const cards = document.querySelectorAll('.pk-card');
+    if (cards.length) {
+      const wrap = document.createElement('div');
+      wrap.className = 'rn-sheet'; wrap.hidden = true;
+      wrap.innerHTML = '<div class="rn-sheet-bg" data-sheet-close></div><div class="rn-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="rn-sheet-title">'
+        + '<div class="rn-sheet-grab" aria-hidden="true"><i></i></div><button type="button" class="rn-sheet-x" data-sheet-close aria-label="닫기">×</button>'
+        + '<div class="rn-sheet-body"></div><div class="rn-sheet-foot"></div></div>';
+      document.body.appendChild(wrap);
+      const panel = wrap.querySelector('.rn-sheet-panel'), body = wrap.querySelector('.rn-sheet-body'), foot = wrap.querySelector('.rn-sheet-foot');
+      let opener = null, pushed = false, closing = 0;
+      const open = (card, from) => {
+        const code = card.dataset.code || '';
+        const title = card.querySelector('h3')?.textContent || '';
+        const ask = card.querySelector('[data-pk-ask]')?.getAttribute('data-pk-ask') || '';
+        const photo = card.querySelector('.pk-photo img');
+        body.innerHTML = (photo ? `<figure class="rn-sheet-photo"><img src="${esc(photo.getAttribute('src'))}" alt="${esc(photo.getAttribute('alt'))}" width="1200" height="800"><span class="pk-code">상품 ${esc(code)}</span></figure>` : '')
+          + `<p class="pk-tag">${esc(card.querySelector('.pk-tag')?.textContent)}</p><h3 id="rn-sheet-title">${esc(title)}</h3>`;
+        ['.pk-facts', '.pk-price', '.pk-basis', '.pk-inc'].forEach(sel => { const el = card.querySelector(sel); if (el) body.appendChild(el.cloneNode(true)); });
+        foot.innerHTML = (kakaoUrl ? `<a class="kakao-button rn-sheet-kakao" href="${esc(kakaoUrl)}" target="_blank" rel="noopener" data-place="pk-sheet-${esc(code)}">${KSVG}이 상품 카톡으로 문의</a><p class="rn-sheet-note">누르면 상품 조건이 복사돼요 → 카톡에 붙여넣기만 하세요</p>` : '')
+          + `<a class="rn-sheet-form" href="#consult" data-pk-ask="${esc(ask)}">날짜·인원 정리해서 보내기 →</a>`;
+        foot.querySelector('.rn-sheet-kakao')?.addEventListener('click', () => { try { navigator.clipboard && navigator.clipboard.writeText(ask).catch(() => {}); } catch {} });
+        opener = from || card;
+        clearTimeout(closing);
+        wrap.hidden = false; body.scrollTop = 0;
+        document.documentElement.classList.add('rn-lock');
+        requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('is-open')));
+        try { history.pushState({ rnSheet: 1 }, ''); pushed = true; } catch { pushed = false; }
+        wrap.querySelector('.rn-sheet-x').focus({ preventScroll: true });
+        if (window.gtag) window.gtag('event', 'pk_sheet_open', { pk_code: code, page_path: location.pathname });
+      };
+      const close = (fromHistory = false) => {
+        if (wrap.hidden) return;
+        wrap.classList.remove('is-open');
+        document.documentElement.classList.remove('rn-lock');
+        closing = setTimeout(() => { wrap.hidden = true; panel.style.transform = ''; }, reduce ? 0 : 320);
+        if (pushed && !fromHistory) { pushed = false; try { history.back(); } catch {} }
+        pushed = false;
+        if (opener && typeof opener.focus === 'function') opener.focus({ preventScroll: true });
+      };
+      window.addEventListener('popstate', () => { if (!wrap.hidden) close(true); });
+      wrap.addEventListener('click', event => { if (event.target.closest('[data-sheet-close]')) close(); });
+      // '날짜·인원 정리해서 보내기'는 consult.js가 상담 폼으로 옮겨 줌(window 캡처) → 여기선 창만 닫기
+      window.addEventListener('click', event => { if (event.target.closest && event.target.closest('.rn-sheet [data-pk-ask]')) close(); }, true);
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && !wrap.hidden) close(); });
+      // 쓸어내려 닫기 (위쪽 손잡이 또는 내용이 맨 위일 때)
+      let y0 = null, dy = 0;
+      panel.addEventListener('touchstart', event => {
+        if (body.scrollTop > 0 && !event.target.closest('.rn-sheet-grab')) { y0 = null; return; }
+        y0 = event.touches[0].clientY; dy = 0;
+      }, { passive: true });
+      panel.addEventListener('touchmove', event => {
+        if (y0 === null) return;
+        dy = Math.max(0, event.touches[0].clientY - y0);
+        if (dy > 4) { panel.style.transition = 'none'; panel.style.transform = `translateY(${dy}px)`; }
+      }, { passive: true });
+      panel.addEventListener('touchend', () => {
+        if (y0 === null) return;
+        panel.style.transition = ''; y0 = null;
+        if (dy > 90) close(); else panel.style.transform = '';
+      });
+      // 카드 누르기: '포함·불포함·일정 보기' 또는 카드 빈 곳. 폰에서 옆 카드를 누르면 먼저 가운데로(06 효과), 가운데 카드를 누르면 창
+      document.addEventListener('click', event => {
+        const t = event.target;
+        if (!t.closest) return;
+        const summary = t.closest('.pk-card .pk-more > summary');
+        if (summary) { event.preventDefault(); open(summary.closest('.pk-card'), summary); return; }
+        const card = t.closest('.pk-card');
+        if (!card || t.closest('a,button,summary,details,input,select,label')) return;
+        if (!card.classList.contains('is-on') && center(card)) return;
+        open(card, card);
+      });
+    }
+  } catch { /* 실패하면 카드 안 접기(details)가 그대로 열림 */ }
+
+  // ④ 상담 폼: 한 화면에 한 질문 (인원 → 날짜 → 골프·필요한 것 → 카톡). 입력칸·검사·전송은 consult.js 그대로, 칸 위치만 옮김
+  try {
+    const form = $('consult-form');
+    const need = ['consult-people', 'consult-date', 'consult-nights', 'consult-services', 'consult-golf-box', 'consult-villa-box', 'consult-name', 'consult-submit'];
+    if (form && !form.dataset.cw && need.every(id => $(id))) {
+      form.dataset.cw = '1';
+      const field = id => $(id).closest('.c-field') || $(id);
+      const pickup = form.querySelector('.c-pickup');
+      const lastSet = $('consult-name').closest('fieldset');
+      const after = [...form.querySelectorAll('.consult-assure, .consult-privacy, .consult-alt')];
+      const STEPS = [
+        { q: '몇 분이 오세요?', hint: '대략이어도 괜찮아요.', nodes: [field('consult-people')], chips: true },
+        { q: '언제 오세요?', hint: '날짜가 아직이면 비워 두고 다음을 누르세요.', nodes: [field('consult-date'), field('consult-nights')] },
+        { q: '골프는 몇 번, 무엇이 필요하세요?', hint: '여러 개 골라도 돼요.', nodes: [$('consult-services'), $('consult-services-error'), $('consult-golf-box'), $('consult-villa-box'), pickup].filter(Boolean) },
+        { q: '카톡으로 견적 받기', hint: '카톡 연결이 안 될 때만 이 번호로 연락드려요.', nodes: [lastSet, $('consult-submit'), ...after] },
+      ];
+      const head = document.createElement('div');
+      head.className = 'cw-head';
+      head.innerHTML = `<div class="cw-bar" role="progressbar" aria-valuemin="1" aria-valuemax="${STEPS.length}" aria-label="상담 신청 진행"><i></i></div><span class="cw-count" aria-live="polite"></span>`;
+      form.prepend(head);
+      const secs = STEPS.map((s, i) => {
+        const sec = document.createElement('section');
+        sec.className = 'cw-step'; sec.dataset.cw = String(i + 1); sec.hidden = i > 0;
+        sec.innerHTML = `<h3 class="cw-q" tabindex="-1">${esc(s.q)}</h3><p class="cw-hint">${esc(s.hint)}</p>`;
+        if (s.chips) {
+          const box = document.createElement('div');
+          box.className = 'cw-chips'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', '인원 빠르게 고르기');
+          box.innerHTML = [1, 2, 3, 4, 6, 8, 10].map(n => `<button type="button" data-cw-people="${n}">${n === 10 ? '10명+' : n + '명'}</button>`).join('');
+          sec.appendChild(box);
+        }
+        s.nodes.forEach(n => sec.appendChild(n));
+        const nav = document.createElement('div');
+        nav.className = 'cw-nav';
+        nav.innerHTML = (i ? '<button type="button" class="cw-back">← 이전</button>' : '') + (i < STEPS.length - 1 ? '<button type="button" class="cw-next">다음</button>' : '');
+        sec.appendChild(nav);  // 마지막 칸은 맨 아래 작은 '← 이전'
+        form.appendChild(sec);
+        return sec;
+      });
+      form.classList.add('cw-on');
+      let step = 1;
+      const go = (n, focus = true) => {
+        step = Math.min(STEPS.length, Math.max(1, n));
+        secs.forEach((sec, i) => { sec.hidden = i + 1 !== step; });
+        head.querySelector('.cw-bar i').style.width = `${(step / STEPS.length) * 100}%`;
+        head.querySelector('.cw-bar').setAttribute('aria-valuenow', String(step));
+        head.querySelector('.cw-count').textContent = `${step} / ${STEPS.length}`;
+        if (pickup) pickup.hidden = $('consult-trip') ? $('consult-trip').hidden : false;
+        if (focus) {
+          const r = form.getBoundingClientRect();
+          if (r.top < 0 || r.top > window.innerHeight * 0.6) form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+          secs[step - 1].querySelector('.cw-q').focus({ preventScroll: true });
+        }
+      };
+      const peopleNow = () => parseInt($('consult-people').textContent, 10) || 0;
+      const markPeople = () => form.querySelectorAll('[data-cw-people]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.cwPeople) === peopleNow())));
+      const stepPeople = target => {
+        for (let i = 0; i < 70 && peopleNow() !== target; i++) {
+          const btn = form.querySelector(`[data-step="people"][data-delta="${peopleNow() < target ? 1 : -1}"]`);
+          if (!btn) break; btn.click();
+        }
+        markPeople();
+      };
+      const servicesOk = () => form.querySelectorAll('[data-consult-service]:checked').length > 0;
+      const shake = el => { if (!el || reduce) return; el.classList.remove('cw-shake'); void el.offsetWidth; el.classList.add('cw-shake'); };
+      const next = () => {
+        if (step === 3 && !servicesOk()) { $('consult-services-error').hidden = false; shake($('consult-services')); return; }
+        if (window.gtag) window.gtag('event', 'consult_step', { step: step + 1, page_path: location.pathname });
+        go(step + 1);
+      };
+      form.addEventListener('click', event => {
+        const t = event.target.closest('button');
+        if (!t) return;
+        if (t.classList.contains('cw-next')) next();
+        else if (t.classList.contains('cw-back')) go(step - 1);
+        else if (t.dataset.cwPeople) { stepPeople(Number(t.dataset.cwPeople)); setTimeout(next, reduce ? 0 : 160); }
+        else if (t.dataset.step === 'people') setTimeout(markPeople, 0);
+      });
+      form.addEventListener('change', () => { if (pickup) pickup.hidden = $('consult-trip') ? $('consult-trip').hidden : false; });
+      markPeople();
+      // 엔터·전송: 마지막 칸 전에는 '다음'으로, 마지막 칸은 2.5초 안에 다시 눌러도 한 번만(consult.js 앞에서 먼저 봄)
+      let lockUntil = 0;
+      const submitBtn = $('consult-submit'), submitHtml = submitBtn.innerHTML;
+      document.addEventListener('submit', event => {
+        if (event.target !== form) return;
+        if (step < STEPS.length) { event.preventDefault(); event.stopImmediatePropagation(); next(); return; }
+        if (Date.now() < lockUntil) { event.preventDefault(); event.stopImmediatePropagation(); return; }
+        lockUntil = Date.now() + 2500;
+        setTimeout(() => {
+          if (!$('consult-services-error').hidden) { lockUntil = 0; go(3); shake($('consult-services')); return; }
+          const done = $('consult-done');
+          if (done && !done.hidden) {
+            submitBtn.classList.add('cw-sent'); submitBtn.innerHTML = '<span class="cw-check" aria-hidden="true"></span>보냈어요';
+            setTimeout(() => { submitBtn.classList.remove('cw-sent'); submitBtn.innerHTML = submitHtml; }, 4000);
+          } else lockUntil = 0; // 성함·번호 빠짐 → 바로 다시 누를 수 있게
+        }, 0);
+      }, true);
+      // 자동 견적 '상담 신청서로'(hero-bar)는 인원·날짜·골프가 다 채워져 옴 → 마지막 칸(카톡)으로 바로
+      document.addEventListener('submit', event => { if (event.target && event.target.id === 'hero-bar') setTimeout(() => go(STEPS.length, false), 0); }, true);
+      go(1, false);
+    }
+  } catch { /* 실패하면 원래 전체 폼 그대로 */ }
 })();
 
 try{(function(){var g=document.querySelector('[data-journal-live]');if(!g||!window.fetch)return;var t=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'}));function isNew(d){var x=new Date(d+'T00:00:00');return (t-x)/864e5<3}function paint(items){var cards=g.querySelectorAll('.journal-card');for(var i=0;i<cards.length&&i<items.length;i++){var c=cards[i],it=items[i];if(c.getAttribute('href')!==it.url){var n=c.cloneNode(true);c.parentNode.replaceChild(n,c);c=n}c.setAttribute('href',it.url);c.querySelector('.journal-card-tag').textContent=it.tag;var d=c.querySelector('.journal-card-date');d.textContent=it.date.replace(/-/g,'.');d.classList.toggle('is-new',isNew(it.date));c.querySelector('h3').textContent=it.title;c.querySelector('p').textContent=it.excerpt}}var first=[];g.querySelectorAll('.journal-card-date').forEach(function(d){var v=d.textContent.replace(/\./g,'-');first.push(v);d.classList.toggle('is-new',isNew(v))});fetch('/blog/latest.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.items&&d.items.length)paint(d.items)}).catch(function(){})})();}catch(e){}
